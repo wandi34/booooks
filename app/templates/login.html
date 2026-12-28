@@ -2,7 +2,7 @@
 {% block title %}Log in · Booooks{% endblock %}
 {% block body %}
 <main class="login">
-  <h1>Booooks</h1>
+  <h1 class="logo"><img src="/static/icon.svg?v={{ static_version }}" alt="" width="42" height="42"><span>Booooks</span></h1>
   <form method="post" action="/login">
     {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
     <label>Username

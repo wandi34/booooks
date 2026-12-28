@@ -84,7 +84,14 @@ main:focus { outline: none; }
 .bar nav { display: flex; align-items: center; gap: 1rem; }
 .bar nav a { padding: 0.625rem 0; }
 .bar nav button { padding: 0.5rem 0; }
-.logo { font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 0.25rem; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+/* Cuts off the margin that the icon needs on the home screen of a phone */
+.logo img { width: 2.625rem; height: 2.625rem; margin: -0.3125rem; clip-path: inset(12% round 18%); }
+.logo span { margin-left: 0.5rem; }
+/* No room for the name next to the menu: it is still read out. */
+@media (max-width: 29.99rem) {
+  .bar .logo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
 .empty { padding: 25vh 1rem 2rem; text-align: center; }
 .empty p { color: var(--muted); }

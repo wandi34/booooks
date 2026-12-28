@@ -2,7 +2,7 @@
 {% block body %}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="logo" href="/">Booooks</a>
+  <a class="logo" href="/"><img src="/static/icon.svg?v={{ static_version }}" alt="" width="42" height="42"><span>Booooks</span></a>
   <nav aria-label="Main">
     <a href="/inbox">Inbox{% if inbox_count %} ({{ inbox_count }}){% endif %}</a>
     <a href="/add">Add book</a>
