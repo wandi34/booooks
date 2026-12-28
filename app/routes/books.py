@@ -139,9 +139,10 @@ def create_book(request: Request, db: Db, form: FormData) -> Response:
 
 @router.get("/books/{book_id:int}")
 def show_book(
-    request: Request, book: CurrentBook, cover: str = "", saved: str = ""
+    request: Request, book: CurrentBook, cover: str = "", saved: str = "", uploaded: str = ""
 ) -> Response:
-    return book_page(request, book, cover_failed=cover == "failed", saved=bool(saved))
+    notices = {"cover_failed": cover == "failed", "saved": bool(saved), "uploaded": bool(uploaded)}
+    return book_page(request, book, **notices)
 
 
 @router.get("/books/{book_id:int}/cover")

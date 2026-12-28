@@ -8,6 +8,7 @@
   <div class="book-cover" aria-hidden="true">{{ cover(book) }}</div>
   <div class="book-text">
     {% if cover_failed %}<p class="error" role="alert">The book was saved, but its cover could not be downloaded.</p>{% endif %}
+    {% if uploaded %}<p role="status">Your ebook is on the shelf with this book.</p>{% endif %}
     {{ details(book) }}
 
     {% if book.files %}

@@ -35,6 +35,8 @@ class Status:
 
 status = Status()
 _lock = threading.Lock()
+# Held while files are compared with the table, so that a scan never sees half an upload.
+files_lock = threading.Lock()
 _wake = threading.Event()
 
 
@@ -62,7 +64,8 @@ def scan() -> None:
         status.unreadable, status.error, status.added = 0, None, 0
         try:
             with SessionLocal(expire_on_commit=False) as db:
-                status.error = _scan(db)
+                with files_lock:
+                    status.error = _scan(db)
                 if not status.error:
                     _add_books(db)
         except Exception:
@@ -105,6 +108,22 @@ def _find_files() -> tuple[dict[str, os.stat_result], bool]:
     return found, not problems
 
 
+def sha256(path: Path) -> str:
+    with path.open("rb") as content:
+        return hashlib.file_digest(content, "sha256").hexdigest()
+
+
+def record(
+    file: EbookFile, path: str, stat: os.stat_result, digest: str, info: metadata.FileMetadata
+) -> None:
+    file.path, file.sha256 = path, digest
+    file.size, file.modified_ns = stat.st_size, stat.st_mtime_ns
+    if file.book_id is None and file.isbn13 != info.isbn13:
+        file.auto_checked = False
+    file.title, file.authors, file.isbn13 = info.title, info.authors, info.isbn13
+    file.missing = False
+
+
 def _scan(db: Session) -> str | None:
     """Returns a message if something is wrong with the directory."""
     found, complete = _find_files()
@@ -128,8 +147,7 @@ def _scan(db: Session) -> str | None:
     gone = {file.sha256: file for path, file in known.items() if path not in found}
     for path in sorted(changed):
         try:
-            with (ROOT / path).open("rb") as content:
-                digest = hashlib.file_digest(content, "sha256").hexdigest()
+            digest = sha256(ROOT / path)
             info = metadata.read(ROOT / path)
         except OSError as error:
             logger.warning("Cannot read %s: %s", path, error)
@@ -137,13 +155,7 @@ def _scan(db: Session) -> str | None:
         else:
             # Same content at a new place: the file was renamed or moved.
             file = known.get(path) or gone.pop(digest, None) or EbookFile(ignored=False)
-            file.path = path
-            file.size, file.modified_ns = found[path].st_size, found[path].st_mtime_ns
-            file.sha256 = digest
-            if file.book_id is None and file.isbn13 != info.isbn13:
-                file.auto_checked = False
-            file.title, file.authors, file.isbn13 = info.title, info.authors, info.isbn13
-            file.missing = False
+            record(file, path, found[path], digest, info)
             db.add(file)
             db.commit()
         status.done += 1

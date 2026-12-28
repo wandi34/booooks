@@ -58,7 +58,7 @@ def read(path: Path) -> FileMetadata:
     except Exception as error:
         # Ebooks can be damaged in countless ways; the file name still helps.
         logger.warning("No metadata from %s: %s", path, error)
-    metadata.isbn13 = metadata.isbn13 or _find_isbn(path.stem)
+    metadata.isbn13 = metadata.isbn13 or find_isbn(path.stem)
     return metadata
 
 
@@ -92,7 +92,7 @@ def _clean(text: str | None) -> str | None:
     return " ".join(text.split()) or None
 
 
-def _find_isbn(text: str) -> str | None:
+def find_isbn(text: str) -> str | None:
     for candidate in re.findall(r"(?<![0-9])97[89](?:[- ]?[0-9]){10}(?![0-9])", text):
         if isbn := to_isbn13(candidate):
             return isbn
@@ -140,7 +140,7 @@ def _read_epub(path: Path) -> FileMetadata:
 
     year = re.search(r"\b(1[0-9]{3}|20[0-9]{2})\b", " ".join(texts("date")[:1]))
     isbns = (
-        _find_isbn(value) or to_isbn13(value.lower().removeprefix("urn:").removeprefix("isbn:"))
+        find_isbn(value) or to_isbn13(value.lower().removeprefix("urn:").removeprefix("isbn:"))
         for value in texts("identifier")
     )
     return FileMetadata(

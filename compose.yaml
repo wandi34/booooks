@@ -19,8 +19,12 @@ services:
       - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8000}:8000"
     volumes:
       - covers:/data/covers
-      # Read-only. "z" lets the container read the files on systems with SELinux.
-      - "${EBOOK_DIR:-./ebooks}:/ebooks:ro,z"
+      # "z" lets the container use the files on systems with SELinux.
+      - "${EBOOK_DIR:-./ebooks}:/ebooks:z"
+    # Uploads need write access to the ebook directory through its group. See README.md.
+    # With rootless Podman, group 0 in the container is your own group.
+    group_add:
+      - "${EBOOK_GROUP:-0}"
 
   db:
     image: docker.io/library/postgres:17-alpine

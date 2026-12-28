@@ -75,7 +75,21 @@ For a book you entered by hand, **Find details online** on its page fetches the 
 
 Set `EBOOK_DIR` in `.env` to the absolute path of your ebooks, then run `podman compose down` and `podman compose up -d`. Without it, the `ebooks` directory of this project is used.
 
-The app looks for EPUB, PDF, MOBI, AZW and AZW3 files, including in subdirectories: at start, every hour (`SCAN_INTERVAL_MINUTES`) and when you press **Scan now** in the **Inbox**. It never changes your files.
+The app looks for EPUB, PDF, MOBI, AZW and AZW3 files, including in subdirectories: at start, every hour (`SCAN_INTERVAL_MINUTES`) and when you press **Scan now** in the **Inbox**. It never changes, replaces or deletes the files in it.
+
+### Uploading
+
+**Add book** also lets you upload an ebook of up to 500 MB. It is stored in your ebook directory. For this, the app needs permission to write there, which you give once:
+
+```sh
+chmod g+ws ebooks    # or the directory in EBOOK_DIR
+```
+
+Without it, everything except uploading works. With Docker, or Podman as root, also set `EBOOK_GROUP` in `.env` to the group of the directory (`stat -c %g ebooks`).
+
+Uploaded files belong to a user of the container. You can still read, change, move and delete them.
+
+### New files
 
 If a new file contains an ISBN and the book found online has the same title, it is added to your shelf automatically. For this, the ISBN is sent to Open Library and the Deutsche Nationalbibliothek. If you unlink the file or delete the book afterwards, it is not added automatically again.
 
@@ -124,6 +138,8 @@ This expects a running Traefik on the same machine that reads container labels, 
    ```
 
    Use this `up` command from now on, also after updates. All other commands stay the same.
+
+Traefik ends uploads that take longer than 60 seconds by default. For large ebooks over a slow connection, raise `respondingTimeouts.readTimeout` of its HTTPS entry point.
 
 Login then only works over HTTPS. The app is open to the internet, so choose a long password.
 

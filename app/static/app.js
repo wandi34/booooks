@@ -57,6 +57,15 @@ document.addEventListener("change", (event) => {
   date.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 });
 
+// Refuse files that are too large before sending them.
+document.addEventListener("change", (event) => {
+  const { files, dataset } = event.target;
+  if (!files || !dataset.max) return;
+  const tooLarge = files[0]?.size > Number(dataset.max);
+  event.target.setCustomValidity(tooLarge ? "This file is too large." : "");
+  event.target.reportValidity();
+});
+
 // Timeline: mark the year that is on screen.
 const years = [...document.querySelectorAll(".years a")];
 if (years.length) {
@@ -87,7 +96,7 @@ showConnection();
 // Keep a copy for reading offline, and refresh it after changes and on the shelf.
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js");
-  const changed = location.search.includes("saved=") || location.hash === "#quotes";
+  const changed = /[?&](saved|uploaded)=/.test(location.search) || location.hash === "#quotes";
   if (location.pathname === "/" || changed) {
     navigator.serviceWorker.ready.then((worker) => worker.active.postMessage("sync"));
   }

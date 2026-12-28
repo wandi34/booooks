@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app import auth
 from app.db import get_db
 from app.ebooks import scanner
-from app.routes import add, books, inbox, offline, reading
+from app.routes import add, books, inbox, offline, reading, upload
 from app.templating import templates
 
 BASE_DIR = Path(__file__).parent
@@ -54,6 +54,7 @@ app = FastAPI(
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(books.router)
 app.include_router(add.router)
+app.include_router(upload.router)
 app.include_router(reading.router)
 app.include_router(inbox.router)
 app.include_router(offline.router)

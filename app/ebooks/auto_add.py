@@ -49,6 +49,13 @@ def run(db: Session, files: list[EbookFile]) -> Iterator[bool]:
         yield added
 
 
+def add_now(db: Session, file: EbookFile) -> None:
+    """For a file that was just uploaded. If it gets no book, it stays in the inbox."""
+    if file.in_inbox and not file.auto_checked and file.isbn13:
+        # Without a connection, the next scan tries again.
+        next(run(db, [file]), None)
+
+
 def _add(db: Session, file: EbookFile) -> bool:
     book = _on_shelf(db, file)
     match = None if book else _find(file)

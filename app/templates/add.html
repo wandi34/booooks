@@ -32,6 +32,17 @@
   {% endif %}
 
   {% if target.file %}<p>Not in the list? <a href="/inbox/{{ target.file.id }}">See other options for this file</a></p>
-  {% elif not target.replacing %}<p>Not in the list? <a href="/books/new">Enter the book by hand</a></p>{% endif %}
+  {% elif not target.replacing %}<p>Not in the list? <a href="/books/new">Enter the book by hand</a></p>
+  <section>
+    <h2>Upload an ebook</h2>
+    <form method="post" action="/add/upload" enctype="multipart/form-data" class="notes" data-wait>
+      {% if upload_error %}<p class="error" role="alert" id="upload-error">{{ upload_error }}</p>{% endif %}
+      <div class="field">
+        <label for="file">File <span class="hint">EPUB, PDF, MOBI, AZW or AZW3, up to 500 MB</span></label>
+        <input id="file" name="file" type="file" required data-max="{{ max_upload }}"{% if upload_error %} aria-invalid="true" aria-describedby="upload-error"{% endif %}>
+      </div>
+      <div class="actions"><button>Upload</button></div>
+    </form>
+  </section>{% endif %}
 </div>
 {% endblock %}

@@ -7,7 +7,7 @@ A minimalist, responsive digital bookshelf for one person. It shows the ebooks y
 **In the first version**
 
 - Shelf of book covers, usable on phone and desktop
-- Ebooks picked up from a mounted directory
+- Ebooks picked up from a mounted directory, or uploaded in the browser
 - Adding any book (e.g. a printed one) by title, author or ISBN through an online search
 - List of possible matches to choose from; the chosen book's metadata and cover are saved
 - Marking a book as read, with an editable date
@@ -17,7 +17,6 @@ A minimalist, responsive digital bookshelf for one person. It shows the ebooks y
 **Not in the first version**
 
 - Reading ebooks in the browser (they can be downloaded)
-- Uploading ebooks through the browser (they come from the mounted directory)
 - Separate shelves per user, or a history of repeated reads
 - Import from Goodreads, Calibre etc.
 
@@ -113,7 +112,8 @@ How it works:
 
 ## 6. Ebook directory
 
-- Mounted **read-only** at `/ebooks`; the app never changes, moves or deletes your files.
+- Mounted at `/ebooks`. The app only adds uploaded files; it never changes, moves, replaces or deletes existing ones.
+- **Upload** on "Add book": stored under its own name in the ebook directory, then handled like any new file.
 - Scanned recursively at startup, on a configurable interval and with "Scan now".
 - Formats: EPUB (embedded metadata and cover), PDF (embedded metadata, often poor), MOBI / AZW3 (file name only).
 - New files with an ISBN are added automatically if the online match has the same ISBN and a fitting title. This is tried once per file, so undoing it is respected.
