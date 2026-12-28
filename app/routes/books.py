@@ -1,14 +1,15 @@
 """The shelf, the book page and the forms to add and edit books."""
 
 from typing import Annotated
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse, Response
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from app import book_form, covers, reading_form
+from app import book_form, covers, reading_form, shelf
 from app.db import get_db
 from app.models import Book
 from app.templating import templates
@@ -84,9 +85,33 @@ def save(request: Request, db: Session, form: dict[str, str], book: Book | None)
 
 
 @router.get("/")
-def shelf(request: Request, db: Db) -> Response:
-    books = db.scalars(select(Book).order_by(Book.created_at.desc(), Book.id.desc())).all()
-    return templates.TemplateResponse(request, "shelf.html", {"books": books})
+def show_shelf(
+    request: Request, db: Db, q: str = "", show: str = "all", sort: str = "added"
+) -> Response:
+    q = q.strip()[:200]
+    show = show if show in shelf.FILTERS else "all"
+    sort = sort if sort in shelf.SORTS else "added"
+    newest_first = select(Book).order_by(Book.created_at.desc(), Book.id.desc())
+    books = db.scalars(newest_first.options(selectinload(Book.files))).all()
+
+    def link(**changes: str) -> str:
+        """The address of this page with some choices changed."""
+        chosen = {"q": q, "show": show, "sort": sort} | changes
+        defaults = {"q": "", "show": "all", "sort": "added"}
+        params = {name: value for name, value in chosen.items() if value != defaults[name]}
+        return "/?" + urlencode(params) if params else "/"
+
+    context = {
+        "books": shelf.arrange(books, q, show, sort),
+        "total": len(books),
+        "q": q,
+        "show": show,
+        "sort": sort,
+        "filters": {name: label for name, (label, _) in shelf.FILTERS.items()},
+        "sorts": {name: label for name, (label, _) in shelf.SORTS.items()},
+        "link": link,
+    }
+    return templates.TemplateResponse(request, "shelf.html", context)
 
 
 @router.get("/books/new")

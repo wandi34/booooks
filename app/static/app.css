@@ -69,6 +69,10 @@ button.danger { background: var(--error); }
   clip-path: inset(50%);
 }
 
+.skip { position: absolute; left: -100vw; padding: 0.625rem 1rem; background: var(--bg); }
+.skip:focus { left: 0; z-index: 1; }
+main:focus { outline: none; }
+
 .bar {
   display: flex;
   align-items: center;
@@ -95,6 +99,15 @@ button.danger { background: var(--error); }
   list-style: none;
 }
 .shelf a { display: block; text-decoration: none; }
+
+.shelf-tools { display: block; max-width: 75rem; margin: 0 auto; padding: 0.5rem 1rem 0; }
+.shelf-tools .search { max-width: 30rem; margin: 0 0 0.5rem; }
+.shelf-tools p { margin: 0.5rem 0 0; }
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; }
+.choices .hint { width: 2.25rem; }
+.choices a { padding: 0.375rem 0; color: var(--muted); text-decoration: none; }
+.choices a:hover { text-decoration: underline; }
+.choices a[aria-current] { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25rem; }
 
 /* Stand-in for a missing cover, in the colours of cloth bindings */
 .cover {
@@ -142,7 +155,7 @@ button.danger { background: var(--error); }
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-h2.caption { margin-top: 0.5rem; }
+h2.caption, .cover + .caption { margin-top: 0.5rem; }
 
 .page > h1 + form { margin-top: 1rem; }
 .files, .downloads { margin: 1rem 0; padding: 0; list-style: none; overflow-wrap: anywhere; }

@@ -26,10 +26,10 @@ A minimalist, responsive digital bookshelf for one person. It shows the ebooks y
 | Topic | Choice | Reason |
 |---|---|---|
 | Backend | Python, FastAPI | Good libraries for EPUB, PDF and HTTP |
-| Frontend | Server-rendered Jinja templates, HTMX, one plain CSS file | Interactive enough, with no separate frontend app or Node build |
+| Frontend | Server-rendered Jinja templates, one plain CSS file, very little plain JavaScript | Interactive enough, with no separate frontend app or Node build |
 | Database | PostgreSQL, with SQLAlchemy and Alembic migrations | As you suggested |
 | Deployment | Compose file (Podman or Docker) with two services: `app` and `db` | One command to start; ebook directory is a simple mount |
-| Metadata | Open Library first, DNB second, Google Books optional | See section 5 |
+| Metadata | Open Library first, DNB second | See section 5 |
 | Login | Username and password; accounts are managed with the `manage-user` script in the container | Simple, and no public sign-up page. The port is bound to `127.0.0.1` by default; use HTTPS before exposing it |
 
 ## 3. Screens
@@ -96,7 +96,7 @@ I tested the sources with real requests on 2026-12-28:
 |---|---|---|---|
 | Open Library | No | Worked for title and ISBN search, including a German edition with its cover | Main source |
 | Deutsche Nationalbibliothek (DNB) | No | ISBN lookup worked; returned publisher, year and pages as XML | Second source for German books |
-| Google Books | Yes, in practice | Without a key: HTTP 429, daily quota of 0 | Optional, enabled by setting a key |
+| Google Books | Yes, in practice | Without a key: HTTP 429, daily quota of 0 | Not used |
 
 How it works:
 
@@ -128,7 +128,6 @@ EBOOK_DIR=/path/to/your/ebooks   # optional, default ./ebooks
 POSTGRES_PASSWORD=change-me
 APP_PORT=8000
 SCAN_INTERVAL_MINUTES=60
-GOOGLE_BOOKS_API_KEY=        # optional
 METADATA_CONTACT=            # optional, sent to Open Library if set
 ```
 
@@ -152,10 +151,10 @@ booooks/
 │   ├── auth.py
 │   ├── manage_user.py
 │   ├── routes/        # shelf, books, add, inbox
-│   ├── metadata/      # openlibrary, dnb, googlebooks, merge
+│   ├── metadata/      # openlibrary, dnb, languages
 │   ├── ebooks/        # scanner, epub, pdf
 │   ├── templates/
-│   └── static/        # app.css, htmx.min.js (served locally)
+│   └── static/        # app.css, app.js
 └── tests/
 ```
 
@@ -173,7 +172,7 @@ Each one ends with something usable.
    *Done when* all of them can be added, changed and removed.
 5. **Ebooks** (built): scanner, inbox, linking, download.
    *Done when* new, renamed and removed files each behave as described in section 6.
-6. **Finish**: shelf search, filters and sorting, dark mode, keyboard and screen reader check, optional Google Books, README with backup steps.
+6. **Finish** (built): shelf search, filters and sorting, dark mode, keyboard and accessibility check, README with backup steps. Google Books was left out, as it needs an API key and the other sources are enough.
 7. **Android app (PWA)**: web app manifest, icons and service worker; offline reading of the shelf, book pages, notes and quotes; scanning a book's barcode with the camera to look up its ISBN.
    *Done when* the app can be installed on an Android phone, opens without a connection, and a scanned book leads to its search result.
    *Needs* HTTPS, e.g. through Tailscale or a reverse proxy with your own domain. Editing while offline is not included.

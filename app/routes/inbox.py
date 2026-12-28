@@ -13,6 +13,7 @@ from app import covers
 from app.ebooks import metadata, scanner
 from app.models import Book, EbookFile
 from app.routes.books import MAX_ID, Db, FormData, get_book
+from app.shelf import by_title
 from app.templating import templates
 
 router = APIRouter()
@@ -71,7 +72,7 @@ def file_page(
     context = {
         "file": file,
         "suggestion": entry.suggestion,
-        "books": db.scalars(select(Book).order_by(func.lower(Book.title))).all(),
+        "books": sorted(db.scalars(select(Book)), key=by_title),
         "error": error,
     }
     return templates.TemplateResponse(request, "file.html", context, status_code=status_code)

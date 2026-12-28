@@ -2,7 +2,7 @@
 
 A minimalist digital bookshelf. The full plan is in [PLAN.md](PLAN.md).
 
-**Current state:** find books online or enter them by hand, link your ebooks, and keep read dates, ratings, comments and quotes (milestone 5). Search, filters and sorting for the shelf come next.
+**Current state:** find books online or enter them by hand, link your ebooks, keep read dates, ratings, comments and quotes, and search, filter and sort your shelf (milestone 6). The Android app comes next.
 
 ## Start
 
