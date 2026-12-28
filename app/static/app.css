@@ -125,6 +125,48 @@ main:focus { outline: none; }
 .author { margin-top: 1.5rem; }
 .author h2 { max-width: 75rem; margin: 0 auto; padding: 0 1rem; }
 
+/* Timeline: a vertical line with a dot for each month, and the years to jump to */
+.timeline { display: flex; align-items: start; }
+.line { position: relative; flex: 1; min-width: 0; padding-left: 1.75rem; }
+.line::before { content: ""; position: absolute; top: 1.5rem; bottom: 0; left: 1.125rem; width: 2px; background: var(--shade); }
+.line section { margin: 0; padding-top: 1rem; }
+.line h2, .line section > h3 { position: relative; margin: 0; padding-left: 1rem; }
+.line h2 { font-size: 1.5rem; }
+.line section > h3 { margin-top: 1rem; font-size: 1rem; }
+.line h2::before, .line section > h3::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.5625rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--line);
+  transform: translate(-50%, -50%);
+}
+.line h2::before { width: 1rem; height: 1rem; background: var(--text); }
+.line .shelf { grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 28vw), 1fr)); margin: 0; padding: 0.75rem 1rem; }
+.line .cover { padding: 0.75rem 0.625rem; }
+.line .cover-title { font-size: 0.9375rem; }
+
+.years {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+  padding: 1rem 0.75rem 1rem 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.years a { padding: 0.375rem 0.25rem; color: var(--muted); font-size: 0.875rem; text-align: right; text-decoration: none; }
+.years a:hover { text-decoration: underline; }
+.years a[aria-current] { color: var(--text); font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.timeline) { scroll-behavior: smooth; }
+}
+
 /* Shelf */
 .shelf {
   display: grid;

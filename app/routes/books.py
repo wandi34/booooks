@@ -119,6 +119,14 @@ def show_authors(request: Request, db: Db) -> Response:
     return templates.TemplateResponse(request, "authors.html", context)
 
 
+@router.get("/timeline")
+def show_timeline(request: Request, db: Db) -> Response:
+    newest_first = select(Book).order_by(Book.created_at.desc(), Book.id.desc())
+    years, undated = shelf.timeline(db.scalars(newest_first))
+    context = {"years": years, "undated": undated, "category": "timeline"}
+    return templates.TemplateResponse(request, "timeline.html", context)
+
+
 @router.get("/books/new")
 def new_book(request: Request) -> Response:
     return form_page(request, {})

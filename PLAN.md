@@ -38,6 +38,7 @@ A minimalist, responsive digital bookshelf for one person. It shows the ebooks y
 - Cover grid: 2 columns on a phone, more as the width grows
 - Under each cover: title, author, stars and a small "read" mark
 - Categories on the left (a strip on phones): all books, reading, want to read, read, ebooks, in print, and authors with their books
+- Timeline: finished books along a vertical line by year and month, latest first, with the years to jump to; read books without a date come last
 - Text search; sort by date added, date read, title, author or rating
 - Books without a cover get a plain tile with title and author
 

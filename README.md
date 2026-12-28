@@ -2,7 +2,7 @@
 
 A minimalist digital bookshelf. The full plan is in [PLAN.md](PLAN.md).
 
-Find books online or enter them by hand, link your ebooks, and keep a reading status, dates, ratings, comments and quotes. Works on phones and desktops, and can be installed as an app on Android.
+Find books online or enter them by hand, link your ebooks, and keep a reading status, dates, ratings, comments and quotes. A timeline shows when you finished which book. Works on phones and desktops, and can be installed as an app on Android.
 
 ## Start
 

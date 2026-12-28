@@ -49,6 +49,7 @@ def test_models_match_migrations():
         ("POST", "/books/1/quotes/1"),
         ("POST", "/books/1/quotes/1/delete"),
         ("GET", "/authors"),
+        ("GET", "/timeline"),
         ("GET", "/sync"),
         ("GET", "/inbox"),
         ("POST", "/inbox/scan"),

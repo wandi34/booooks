@@ -45,7 +45,7 @@ def sync(db: Db) -> Response:
         for book in books
     }
     whole_shelf = _version(pages)
-    pages["/"] = pages["/authors"] = whole_shelf
+    pages["/"] = pages["/authors"] = pages["/timeline"] = whole_shelf
     for category in shelf.CATEGORIES:
         if category != "all":
             pages[f"/?show={category}"] = whole_shelf

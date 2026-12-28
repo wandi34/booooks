@@ -1,5 +1,5 @@
 {% from "_cover.html" import cover %}
-{% macro book_grid(books, tag="h2") %}
+{% macro book_grid(books, tag="h2", dates=False) %}
 <ul class="shelf">
   {% for book in books %}
   <li>
@@ -9,7 +9,12 @@
       <{{ tag }} class="caption caption-title">{{ book.title }}</{{ tag }}>
       <p class="caption hint">{{ book.authors | join(", ") }}</p>
       {% endif %}
-      {% if book.rating or book.status %}
+      {% if dates %}
+      <p class="caption hint">
+        {%- if book.read_on %}<time datetime="{{ book.read_on }}">{{ book.read_on.strftime("%-d %b") }}</time>{% endif %}
+        {%- if book.rating %} <span role="img" aria-label="{{ book.rating }} of 5 stars">{{ "★" * book.rating }}</span>{% endif -%}
+      </p>
+      {% elif book.rating or book.status %}
       <p class="caption hint">
         {%- if book.rating %}<span role="img" aria-label="{{ book.rating }} of 5 stars">{{ "★" * book.rating }}</span>{% endif %}
         {%- if book.status %} <span>{{ "✓ " if book.status == "read" }}{{ statuses[book.status] }}</span>{% endif -%}

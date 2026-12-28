@@ -128,3 +128,20 @@ def test_same_author_in_different_spellings():
     ]
     [(name, found)] = by_author(books)
     assert (name, [book.title for book in found]) == ("Amélie Nothomb", ["A", "B"])
+
+
+def test_timeline(titles, logged_in, db):
+    db.add(Book(title="Alt", authors=[], owned_print=False, status="read", read_on=date(2024, 12, 31)))
+    db.add(Book(title="Mai", authors=[], owned_print=False, status="read", read_on=date(2026, 5, 9)))
+    db.commit()
+    page = logged_in.get("/timeline").text
+    rows = re.findall(r"<h2>(\S+ ?\S*?) <span|<h3>(\w+)</h3>|cover-title\">(.*?)</h|(\d+ \w+)</time>", page)
+    assert ["".join(row) for row in rows] == [
+        *["2026", "May", "Mai", "9 May", "momo", "1 May", "January", "Äpfel", "2 Jan"],
+        *["2024", "December", "Alt", "31 Dec", "Date unknown", "Künstliche Straße"],
+    ]
+    assert 'href="#y2024"' in page
+
+
+def test_empty_timeline(logged_in):
+    assert "Books appear here" in logged_in.get("/timeline").text

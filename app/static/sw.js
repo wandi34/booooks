@@ -62,7 +62,7 @@ async function openFile(request) {
 
 // The address under which a page is stored, without what only matters once
 function storedAddress(url) {
-  if (/^\/books\/\d+$/.test(url.pathname) || url.pathname === "/authors") return url.pathname;
+  if (/^\/(books\/\d+|authors|timeline)$/.test(url.pathname)) return url.pathname;
   if (url.pathname !== "/" || url.searchParams.has("q")) return null;
   const show = url.searchParams.get("show");
   return show ? `/?show=${encodeURIComponent(show)}` : "/";

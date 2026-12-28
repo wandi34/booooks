@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% from "_books.html" import book_grid %}
+{% block title %}Timeline · Booooks{% endblock %}
+{% block main %}
+<h1 class="visually-hidden">Timeline</h1>
+{% if years or undated %}
+<div class="timeline">
+  <div class="line">
+    {% for year in years %}
+    <section id="y{{ year.number }}">
+      <h2>{{ year.number }} <span class="hint">{{ year.count }} {{ "book" if year.count == 1 else "books" }}</span></h2>
+      {% for month, books in year.months %}
+      <h3>{{ month }}</h3>
+      {{ book_grid(books, "h4", dates=True) }}
+      {% endfor %}
+    </section>
+    {% endfor %}
+    {% if undated %}
+    <section id="undated">
+      <h2>Date unknown <span class="hint">{{ undated | length }} {{ "book" if undated | length == 1 else "books" }}</span></h2>
+      {{ book_grid(undated, "h3", dates=True) }}
+    </section>
+    {% endif %}
+  </div>
+  {% if years | length + (1 if undated else 0) > 1 %}
+  <nav class="years" aria-label="Years">
+    {% for year in years %}<a href="#y{{ year.number }}">{{ year.number }}</a>{% endfor %}
+    {% if undated %}<a href="#undated" aria-label="Date unknown">?</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% else %}
+<div class="empty">
+  <p>Books appear here by the date you finished them. Choose the status “Read” on the page of a book.</p>
+</div>
+{% endif %}
+{% endblock %}

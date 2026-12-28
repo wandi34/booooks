@@ -57,6 +57,25 @@ document.addEventListener("change", (event) => {
   date.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 });
 
+// Timeline: mark the year that is on screen.
+const years = [...document.querySelectorAll(".years a")];
+if (years.length) {
+  const markYear = () => {
+    const passed = years.filter(
+      (link) => document.querySelector(link.hash).getBoundingClientRect().top < innerHeight / 3,
+    );
+    // At the very end, short sections cannot reach the top any more.
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const now = atEnd ? years.at(-1) : (passed.at(-1) ?? years[0]);
+    for (const link of years) {
+      if (link === now) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  document.addEventListener("scroll", markYear, { passive: true });
+  markYear();
+}
+
 const offlineNote = document.querySelector(".offline-note");
 function showConnection() {
   if (offlineNote) offlineNote.hidden = navigator.onLine;

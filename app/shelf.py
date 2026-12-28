@@ -5,8 +5,11 @@ treated the same whatever the locale of the database is.
 """
 
 import unicodedata
+from calendar import month_name
 from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 from datetime import date
+from itertools import groupby
 
 from app.models import STATUSES, Book
 
@@ -89,3 +92,26 @@ def by_author(books: Iterable[Book]) -> list[tuple[str, list[Book]]]:
                 group.append(book)
     ordered = sorted(groups, key=lambda key: _by_surname(names[key]))
     return [(names[key], groups[key]) for key in ordered]
+
+
+@dataclass
+class Year:
+    number: int
+    months: list[tuple[str, list[Book]]]  # name of the month and its books
+
+    @property
+    def count(self) -> int:
+        return sum(len(books) for _, books in self.months)
+
+
+def timeline(books: Iterable[Book]) -> tuple[list[Year], list[Book]]:
+    """Books by the date they were finished, latest first, and those with an unknown date."""
+    finished = [book for book in books if book.status == "read"]
+    dated = sorted(
+        (book for book in finished if book.read_on), key=lambda book: book.read_on, reverse=True
+    )
+    years = []
+    for number, in_year in groupby(dated, key=lambda book: book.read_on.year):
+        months = groupby(in_year, key=lambda book: book.read_on.month)
+        years.append(Year(number, [(month_name[month], list(group)) for month, group in months]))
+    return years, sorted((book for book in finished if not book.read_on), key=by_title)

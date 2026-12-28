@@ -17,6 +17,7 @@
     <a href="{% if link %}{{ link(show=key, q='') }}{% elif key == 'all' %}/{% else %}/?show={{ key }}{% endif %}"{% if key == category %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
     <a href="/authors"{% if category == "authors" %} aria-current="page"{% endif %}>Authors</a>
+    <a href="/timeline"{% if category == "timeline" %} aria-current="page"{% endif %}>Timeline</a>
   </nav>
   <main id="main" tabindex="-1">{% block main %}{% endblock %}</main>
 </div>
