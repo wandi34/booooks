@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% from "_cover.html" import cover %}
+{% block main %}
+<h1 class="visually-hidden">Shelf</h1>
+{% if books %}
+<ul class="shelf">
+  {% for book in books %}
+  <li>
+    <a href="/books/{{ book.id }}">
+      {{ cover(book, "h2") }}
+      {% if book.cover_path %}
+      <h2 class="caption">{{ book.title }}</h2>
+      <p class="caption hint">{{ book.authors | join(", ") }}</p>
+      {% endif %}
+      {% if book.rating or book.is_read %}
+      <p class="caption hint">
+        {%- if book.rating %}<span role="img" aria-label="{{ book.rating }} of 5 stars">{{ "★" * book.rating }}</span>{% endif %}
+        {%- if book.is_read %} <span>✓ Read</span>{% endif -%}
+      </p>
+      {% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty">
+  <p>Your shelf is empty.</p>
+  <a class="button" href="/add">Add your first book</a>
+</div>
+{% endif %}
+{% endblock %}

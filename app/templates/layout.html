@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="bar">
+  <a class="logo" href="/">Booooks</a>
+  <nav>
+    <a href="/add">Add book</a>
+    <form method="post" action="/logout"><button class="plain">Log out</button></form>
+  </nav>
+</header>
+<main>{% block main %}{% endblock %}</main>
+{% endblock %}

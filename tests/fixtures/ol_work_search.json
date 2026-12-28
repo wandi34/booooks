@@ -1,0 +1,43 @@
+{
+ "numFound": 1,
+ "start": 0,
+ "numFoundExact": true,
+ "num_found": 1,
+ "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+ "q": "key:/works/OL59800W",
+ "offset": null,
+ "docs": [
+  {
+   "author_name": [
+    "Ursula K. Le Guin"
+   ],
+   "cover_edition_key": "OL31935740M",
+   "cover_i": 10618463,
+   "edition_count": 92,
+   "first_publish_year": 1969,
+   "key": "/works/OL59800W",
+   "title": "The Left Hand of Darkness",
+   "editions": {
+    "numFound": 92,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "key": "/books/OL58688990M",
+      "title": "The Left Hand of Darkness",
+      "cover_i": 14920821,
+      "language": [
+       "eng"
+      ],
+      "publisher": [
+       "Walker and Company New York"
+      ],
+      "publish_date": [
+       "1969"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

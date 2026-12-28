@@ -1,0 +1,42 @@
+name: booooks
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: booooks
+      PGDATABASE: booooks
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      METADATA_CONTACT: ${METADATA_CONTACT:-}
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    volumes:
+      - covers:/data/covers
+      # Read-only. "z" lets the container read the files on systems with SELinux.
+      - "${EBOOK_DIR:-./ebooks}:/ebooks:ro,z"
+
+  db:
+    image: docker.io/library/postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: booooks
+      POSTGRES_DB: booooks
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # TCP on purpose: the socket already answers while the database initialises.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "booooks", "-d", "booooks"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
+  covers:

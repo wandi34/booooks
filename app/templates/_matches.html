@@ -1,0 +1,21 @@
+{% from "_cover.html" import match_cover %}
+{% macro match_list(matches, on_shelf, replacing) %}
+<ul class="matches">
+  {% for match in matches %}
+  <li>
+    <a href="/add/preview?{{ {'source': match.source, 'id': match.source_id} | urlencode }}{% if replacing %}&amp;book={{ replacing.id }}{% endif %}">
+      <div class="match-cover" aria-hidden="true">{{ match_cover(match, "M") }}</div>
+      <div>
+        <h2>{{ match.title }}</h2>
+        {% if match.subtitle %}<p>{{ match.subtitle }}</p>{% endif %}
+        {% if match.authors %}<p>{{ match.authors | join(", ") }}</p>{% endif %}
+        <p class="hint">{{ [match.published_year, match.publisher, match.language] | select | join(" · ") }}</p>
+        {% if match.isbn13 %}<p class="hint">ISBN {{ match.isbn13 }}</p>{% endif %}
+        {% if match.work_title and match.work_title != match.title %}<p class="hint">Listed as “{{ match.work_title }}”</p>{% endif %}
+        {% if match.isbn13 in on_shelf %}<p><strong>On your shelf</strong></p>{% endif %}
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

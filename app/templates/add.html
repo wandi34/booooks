@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% from "_matches.html" import match_list %}
+{% set heading = "Find details online" if replacing else "Add book" %}
+{% block title %}{{ heading }} · Booooks{% endblock %}
+{% block main %}
+<div class="page">
+  <h1>{{ heading }}</h1>
+  {% if replacing %}<p>For <a href="/books/{{ replacing.id }}">{{ replacing.title }}</a></p>{% endif %}
+  <form class="search" data-wait action="/add" role="search">
+    {% if replacing %}<input type="hidden" name="book" value="{{ replacing.id }}">{% endif %}
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="{{ q }}" maxlength="200" required{% if not q %} autofocus{% endif %}>
+    <button>Search</button>
+  </form>
+
+  {% if result %}
+  {% if result.failed %}<p class="error" role="alert">No answer from: {{ result.failed | join(", ") }}. Some books may be missing.</p>{% endif %}
+  {% if result.matches %}
+  {{ match_list(result.matches, on_shelf, replacing) }}
+  {% elif not result.failed %}
+  <p>No books found. Try fewer words, or the ISBN from the back of the book.</p>
+  {% endif %}
+  {% endif %}
+
+  {% if not replacing %}<p>Not in the list? <a href="/books/new">Enter the book by hand</a></p>{% endif %}
+</div>
+{% endblock %}

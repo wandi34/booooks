@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% set heading = "Edit book" if book else "Add book" %}
+{% block title %}{{ heading }} · Booooks{% endblock %}
+
+{% block main %}
+{% macro field(name, label, hint="", rows=0, attributes={}) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}{% if hint %} <span class="hint">{{ hint }}</span>{% endif %}</label>
+  {% if errors[name] %}{% set attributes = dict(attributes, **{"aria-invalid": "true", "aria-describedby": name ~ "-error"}) %}{% endif %}
+  {% if rows %}
+  <textarea id="{{ name }}" name="{{ name }}" rows="{{ rows }}"{{ attributes | xmlattr }}>
+{{ form[name] }}</textarea>
+  {% else %}
+  <input id="{{ name }}" name="{{ name }}" value="{{ form[name] }}"{{ attributes | xmlattr }}>
+  {% endif %}
+  {% if errors[name] %}
+  <p class="error" id="{{ name }}-error">{{ errors[name] }}
+    {% if name == "isbn13" and duplicate %}<a href="/books/{{ duplicate.id }}">{{ duplicate.title }}</a>{% endif %}
+  </p>
+  {% endif %}
+</div>
+{% endmacro %}
+{% set numeric = {"inputmode": "numeric"} %}
+
+<form class="book-form" method="post" data-guard>
+  <h1>{{ heading }}</h1>
+  {% if errors %}<p class="error" role="alert">The book was not saved. Please check the marked fields.</p>{% endif %}
+  {{ field("title", "Title", attributes={"required": ""}) }}
+  {{ field("subtitle", "Subtitle") }}
+  {{ field("authors", "Authors", "one per line", rows=2) }}
+  <div class="columns">
+    {{ field("published_year", "Published", "year of this edition", attributes=numeric) }}
+    {{ field("first_published_year", "First published", "year of the original", attributes=numeric) }}
+    {{ field("publisher", "Publisher") }}
+    {{ field("language", "Language") }}
+    {{ field("page_count", "Pages", attributes=numeric) }}
+    {{ field("isbn13", "ISBN") }}
+  </div>
+  {{ field("description", "Description", rows=5) }}
+  <label class="check"><input type="checkbox" name="owned_print"{% if form.owned_print %} checked{% endif %}> I own it in print</label>
+  <div class="actions">
+    <button>Save</button>
+    <a href="{{ '/books/%d' % book.id if book else '/' }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

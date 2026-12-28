@@ -1,0 +1,3 @@
+#!/bin/sh
+# Manage login accounts. Run "manage-user --help" for usage.
+cd /srv/booooks && exec python -m app.manage_user "$@"

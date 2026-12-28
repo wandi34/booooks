@@ -1,0 +1,1417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><version>1.1</version><numberOfRecords>32</numberOfRecords><records><record><recordSchema>MARC21-xml</recordSchema><recordPacking>xml</recordPacking><recordData><record xmlns="http://www.loc.gov/MARC21/slim" type="Bibliographic">
+    <leader>00000pam a2200000 c 4500</leader>
+    <controlfield tag="001">1292579765</controlfield>
+    <controlfield tag="003">DE-101</controlfield>
+    <controlfield tag="005">20250409220053.0</controlfield>
+    <controlfield tag="007">tu</controlfield>
+    <controlfield tag="008">230610s2025    gw ||||| m||| 00||||ger  </controlfield>
+    <datafield tag="015" ind1=" " ind2=" ">
+      <subfield code="a">25,A15</subfield>
+      <subfield code="a">25,H05</subfield>
+      <subfield code="z">23,N24</subfield>
+      <subfield code="2">dnb</subfield>
+    </datafield>
+    <datafield tag="016" ind1="7" ind2=" ">
+      <subfield code="2">DE-101</subfield>
+      <subfield code="a">1292579765</subfield>
+    </datafield>
+    <datafield tag="020" ind1=" " ind2=" ">
+      <subfield code="a">9783847116103</subfield>
+      <subfield code="c">Festeinband : EUR 70.00 (DE), EUR 72.00 (AT)</subfield>
+      <subfield code="9">978-3-8471-1610-3</subfield>
+    </datafield>
+    <datafield tag="020" ind1=" " ind2=" ">
+      <subfield code="a">384711610X</subfield>
+      <subfield code="9">3-8471-1610-X</subfield>
+    </datafield>
+    <datafield tag="024" ind1="3" ind2=" ">
+      <subfield code="a">9783847116103</subfield>
+    </datafield>
+    <datafield tag="028" ind1="5" ind2="2">
+      <subfield code="a">Bestellnummer UNI0014812</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(DE-599)DNB1292579765</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(OCoLC)1512415463</subfield>
+    </datafield>
+    <datafield tag="040" ind1=" " ind2=" ">
+      <subfield code="a">1245</subfield>
+      <subfield code="b">ger</subfield>
+      <subfield code="c">DE-101</subfield>
+      <subfield code="d">9999</subfield>
+      <subfield code="e">rda</subfield>
+    </datafield>
+    <datafield tag="041" ind1=" " ind2=" ">
+      <subfield code="a">ger</subfield>
+    </datafield>
+    <datafield tag="044" ind1=" " ind2=" ">
+      <subfield code="c">XA-DE-NI</subfield>
+    </datafield>
+    <datafield tag="082" ind1="0" ind2="4">
+      <subfield code="8">3\u</subfield>
+      <subfield code="a">833.9209351</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="2">23/ger</subfield>
+    </datafield>
+    <datafield tag="083" ind1="7" ind2=" ">
+      <subfield code="8">4\p</subfield>
+      <subfield code="a">830</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="2">23sdnb</subfield>
+    </datafield>
+    <datafield tag="085" ind1=" " ind2=" ">
+      <subfield code="8">3\u</subfield>
+      <subfield code="b">833</subfield>
+    </datafield>
+    <datafield tag="085" ind1=" " ind2=" ">
+      <subfield code="8">3\u</subfield>
+      <subfield code="z">3C</subfield>
+      <subfield code="s">351</subfield>
+    </datafield>
+    <datafield tag="100" ind1="1" ind2=" ">
+      <subfield code="8">1\p</subfield>
+      <subfield code="0">(DE-588)1361173378</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1361173378</subfield>
+      <subfield code="0">(DE-101)1361173378</subfield>
+      <subfield code="a">Esposito, Gianluca</subfield>
+      <subfield code="d">1993-</subfield>
+      <subfield code="e">Verfasser</subfield>
+      <subfield code="4">aut</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="245" ind1="1" ind2="0">
+      <subfield code="a">Literarische Gestaltung historischer Biographien in ausgesuchten Werken der deutschsprachigen Literatur zwischen dem 20. und dem 21. Jahrhundert</subfield>
+      <subfield code="b">Nadolny, Kehlmann, Kracht, Ransmayr</subfield>
+      <subfield code="c">Gianluca Esposito</subfield>
+    </datafield>
+    <datafield tag="264" ind1=" " ind2="4">
+      <subfield code="c">2025</subfield>
+    </datafield>
+    <datafield tag="264" ind1=" " ind2="1">
+      <subfield code="a">Göttingen</subfield>
+      <subfield code="b">V &amp; R unipress, Universitätsverlag Osnabrück</subfield>
+      <subfield code="c">[2025]</subfield>
+    </datafield>
+    <datafield tag="300" ind1=" " ind2=" ">
+      <subfield code="a">342 Seiten</subfield>
+      <subfield code="b">Illustrationen</subfield>
+      <subfield code="c">24 cm, 618 g</subfield>
+    </datafield>
+    <datafield tag="336" ind1=" " ind2=" ">
+      <subfield code="a">Text</subfield>
+      <subfield code="b">txt</subfield>
+      <subfield code="2">rdacontent</subfield>
+    </datafield>
+    <datafield tag="337" ind1=" " ind2=" ">
+      <subfield code="a">ohne Hilfsmittel zu benutzen</subfield>
+      <subfield code="b">n</subfield>
+      <subfield code="2">rdamedia</subfield>
+    </datafield>
+    <datafield tag="338" ind1=" " ind2=" ">
+      <subfield code="a">Band</subfield>
+      <subfield code="b">nc</subfield>
+      <subfield code="2">rdacarrier</subfield>
+    </datafield>
+    <datafield tag="502" ind1=" " ind2=" ">
+      <subfield code="b">Dissertation</subfield>
+      <subfield code="c">Universität Osnabrück und Universität Neapel Federico II</subfield>
+      <subfield code="d">2022</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="0">(DE-588)4387724-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4387724-2</subfield>
+      <subfield code="0">(DE-101)945657765</subfield>
+      <subfield code="a">Nadolny, Sten</subfield>
+      <subfield code="d">1942-</subfield>
+      <subfield code="t">&#152;Die&#156; Entdeckung der Langsamkeit</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="0">(DE-588)1047308436</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1047308436</subfield>
+      <subfield code="0">(DE-101)1047308436</subfield>
+      <subfield code="a">Kracht, Christian</subfield>
+      <subfield code="d">1966-</subfield>
+      <subfield code="t">Imperium</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="0">(DE-588)1117244997</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1117244997</subfield>
+      <subfield code="0">(DE-101)1117244997</subfield>
+      <subfield code="a">Ransmayr, Christoph</subfield>
+      <subfield code="d">1954-</subfield>
+      <subfield code="t">Cox</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="0" ind2="7">
+      <subfield code="0">(DE-588)7598282-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/7598282-1</subfield>
+      <subfield code="0">(DE-101)98728908X</subfield>
+      <subfield code="a">@凱曼丹尼爾, Daniel</subfield>
+      <subfield code="d">1975-</subfield>
+      <subfield code="t">&#152;Die&#156; Vermessung der Welt</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4203799-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4203799-2</subfield>
+      <subfield code="0">(DE-101)042037999</subfield>
+      <subfield code="a">Historische Persönlichkeit</subfield>
+      <subfield code="g">Motiv</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)1064850723</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1064850723</subfield>
+      <subfield code="0">(DE-101)1064850723</subfield>
+      <subfield code="a">Biografie</subfield>
+      <subfield code="g">Motiv</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4064314-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4064314-1</subfield>
+      <subfield code="0">(DE-101)04064314X</subfield>
+      <subfield code="a">Wahrheit</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4192723-0</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4192723-0</subfield>
+      <subfield code="0">(DE-101)041927230</subfield>
+      <subfield code="a">Fiktion</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(Produktform)Hardback</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Neuere deutsche Literatur</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Historische Biographie</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">20. Jahrhundert</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">21. Jahrhundert</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(Artikeltyp)U2130</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(Produktgruppe)210</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(VLB-WN)1563: Hardcover, Softcover / Sprachwissenschaft, Literaturwissenschaft/Deutsche Sprachwissenschaft, Deutschsprachige Literaturwissenschaft</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)LIT004170</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)LIT024060</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Gegenwartsliteratur</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Deutsche Literatur</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Fiktionale Biographie</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Sten Nadolny</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Daniel Kehlmann</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Christian Kracht</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Christoph Ransmayr</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Die Entdeckung der Langsamkeit</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Die Vermessung der Welt</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Imperium</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Cox oder Der Lauf der Zeit</subfield>
+    </datafield>
+    <datafield tag="655" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4113937-9</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4113937-9</subfield>
+      <subfield code="0">(DE-101)041139372</subfield>
+      <subfield code="a">Hochschulschrift</subfield>
+      <subfield code="2">gnd-content</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="0">
+      <subfield code="0">(DE-588)4387724-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4387724-2</subfield>
+      <subfield code="0">(DE-101)945657765</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Nadolny, Sten</subfield>
+      <subfield code="d">1942-</subfield>
+      <subfield code="t">&#152;Die&#156; Entdeckung der Langsamkeit</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="1">
+      <subfield code="0">(DE-588)1047308436</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1047308436</subfield>
+      <subfield code="0">(DE-101)1047308436</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Kracht, Christian</subfield>
+      <subfield code="d">1966-</subfield>
+      <subfield code="t">Imperium</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="2">
+      <subfield code="0">(DE-588)1117244997</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1117244997</subfield>
+      <subfield code="0">(DE-101)1117244997</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Ransmayr, Christoph</subfield>
+      <subfield code="d">1954-</subfield>
+      <subfield code="t">Cox</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="3">
+      <subfield code="0">(DE-588)7598282-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/7598282-1</subfield>
+      <subfield code="0">(DE-101)98728908X</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">@凱曼丹尼爾, Daniel</subfield>
+      <subfield code="d">1975-</subfield>
+      <subfield code="t">&#152;Die&#156; Vermessung der Welt</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="4">
+      <subfield code="0">(DE-588)4203799-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4203799-2</subfield>
+      <subfield code="0">(DE-101)042037999</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Historische Persönlichkeit</subfield>
+      <subfield code="g">Motiv</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="5">
+      <subfield code="0">(DE-588)1064850723</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1064850723</subfield>
+      <subfield code="0">(DE-101)1064850723</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Biografie</subfield>
+      <subfield code="g">Motiv</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="6">
+      <subfield code="0">(DE-588)4064314-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4064314-1</subfield>
+      <subfield code="0">(DE-101)04064314X</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Wahrheit</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="7">
+      <subfield code="0">(DE-588)4192723-0</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4192723-0</subfield>
+      <subfield code="0">(DE-101)041927230</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Fiktion</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2=" ">
+      <subfield code="5">DE-101</subfield>
+      <subfield code="5">DE-101</subfield>
+    </datafield>
+    <datafield tag="710" ind1="2" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="0">(DE-588)1065212178</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1065212178</subfield>
+      <subfield code="0">(DE-101)1065212178</subfield>
+      <subfield code="a">V &amp; R unipress GmbH</subfield>
+      <subfield code="e">Verlag</subfield>
+      <subfield code="4">pbl</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Online-Ausgabe</subfield>
+      <subfield code="z">9783737016100</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Online-Ausgabe</subfield>
+      <subfield code="a">Esposito, Gianluca, 1993-</subfield>
+      <subfield code="t">Literarische Gestaltung historischer Biographien in ausgesuchten Werken der deutschsprachigen Literatur zwischen dem 20. und dem 21. Jahrhundert</subfield>
+      <subfield code="d">Göttingen : V&amp;R Unipress, 2025</subfield>
+      <subfield code="h">Online-Ressource, 345 Seiten, mit 7 Abbildungen</subfield>
+      <subfield code="w">(DE-101)1362193593</subfield>
+      <subfield code="b">1. Auflage</subfield>
+    </datafield>
+    <datafield tag="850" ind1=" " ind2=" ">
+      <subfield code="a">DE-101a</subfield>
+      <subfield code="a">DE-101b</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">X:MVB</subfield>
+      <subfield code="q">text/html</subfield>
+      <subfield code="u">https://services.dnb.de/plus/idn/1292579765/blurb/</subfield>
+      <subfield code="3">Inhaltstext</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">B:DE-101</subfield>
+      <subfield code="q">application/pdf</subfield>
+      <subfield code="u">https://d-nb.info/1292579765/04</subfield>
+      <subfield code="3">Inhaltsverzeichnis</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">1\p</subfield>
+      <subfield code="a">dnb</subfield>
+      <subfield code="d">20250324</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb</subfield>
+    </datafield>
+    <datafield tag="883" ind1="1" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="a">adb</subfield>
+      <subfield code="d">20230610</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#adb</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">4\p</subfield>
+      <subfield code="a">dnb</subfield>
+      <subfield code="d">20250402</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb</subfield>
+    </datafield>
+    <datafield tag="925" ind1="r" ind2=" ">
+      <subfield code="a">ra</subfield>
+    </datafield>
+    <datafield tag="926" ind1="1" ind2=" ">
+      <subfield code="a">DSBH</subfield>
+      <subfield code="o">93</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.6</subfield>
+      <subfield code="x">Literaturwissenschaft: 1900 bis 2000</subfield>
+    </datafield>
+    <datafield tag="926" ind1="2" ind2=" ">
+      <subfield code="a">DSBJ</subfield>
+      <subfield code="o">93</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.6</subfield>
+      <subfield code="x">Literaturwissenschaft: ab 2000</subfield>
+    </datafield>
+    <datafield tag="926" ind1="2" ind2=" ">
+      <subfield code="a">DSK</subfield>
+      <subfield code="o">93</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.6</subfield>
+      <subfield code="x">Literaturwissenschaft: Prosa, Erzählung, Roman, Autoren</subfield>
+    </datafield>
+  </record></recordData><recordPosition>1</recordPosition></record><record><recordSchema>MARC21-xml</recordSchema><recordPacking>xml</recordPacking><recordData><record xmlns="http://www.loc.gov/MARC21/slim" type="Bibliographic">
+    <leader>00000pam a2200000 c 4500</leader>
+    <controlfield tag="001">1284869776</controlfield>
+    <controlfield tag="003">DE-101</controlfield>
+    <controlfield tag="005">20231206220302.0</controlfield>
+    <controlfield tag="007">tu</controlfield>
+    <controlfield tag="008">230330s2023    gw ||||| |||| 00||||ger  </controlfield>
+    <datafield tag="015" ind1=" " ind2=" ">
+      <subfield code="a">23,A49</subfield>
+      <subfield code="z">23,N14</subfield>
+      <subfield code="2">dnb</subfield>
+    </datafield>
+    <datafield tag="016" ind1="7" ind2=" ">
+      <subfield code="2">DE-101</subfield>
+      <subfield code="a">1284869776</subfield>
+    </datafield>
+    <datafield tag="020" ind1=" " ind2=" ">
+      <subfield code="a">9783499013225</subfield>
+      <subfield code="c">Festeinband : EUR 14.00 (DE), EUR 14.40 (AT)</subfield>
+      <subfield code="9">978-3-499-01322-5</subfield>
+    </datafield>
+    <datafield tag="020" ind1=" " ind2=" ">
+      <subfield code="a">3499013223</subfield>
+      <subfield code="9">3-499-01322-3</subfield>
+    </datafield>
+    <datafield tag="024" ind1="3" ind2=" ">
+      <subfield code="a">9783499013225</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(DE-599)DNB1284869776</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(OCoLC)1410819405</subfield>
+    </datafield>
+    <datafield tag="040" ind1=" " ind2=" ">
+      <subfield code="a">1245</subfield>
+      <subfield code="b">ger</subfield>
+      <subfield code="c">DE-101</subfield>
+      <subfield code="d">9999</subfield>
+      <subfield code="e">rda</subfield>
+    </datafield>
+    <datafield tag="041" ind1=" " ind2=" ">
+      <subfield code="a">ger</subfield>
+    </datafield>
+    <datafield tag="044" ind1=" " ind2=" ">
+      <subfield code="c">XA-DE-HH</subfield>
+    </datafield>
+    <datafield tag="082" ind1="7" ind2="4">
+      <subfield code="8">9\p</subfield>
+      <subfield code="a">830</subfield>
+      <subfield code="a">B</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="2">23sdnb</subfield>
+    </datafield>
+    <datafield tag="100" ind1="1" ind2=" ">
+      <subfield code="8">1\p</subfield>
+      <subfield code="0">(DE-588)115812431</subfield>
+      <subfield code="0">https://d-nb.info/gnd/115812431</subfield>
+      <subfield code="0">(DE-101)115812431</subfield>
+      <subfield code="a">Kehlmann, Daniel</subfield>
+      <subfield code="d">1975-</subfield>
+      <subfield code="e">Verfasser</subfield>
+      <subfield code="4">aut</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="245" ind1="1" ind2="0">
+      <subfield code="a">&#152;Die&#156; Vermessung der Welt</subfield>
+      <subfield code="b">Roman</subfield>
+      <subfield code="c">Daniel Kehlmann</subfield>
+    </datafield>
+    <datafield tag="250" ind1=" " ind2=" ">
+      <subfield code="a">Sonderausgabe</subfield>
+    </datafield>
+    <datafield tag="264" ind1=" " ind2="1">
+      <subfield code="a">Hamburg</subfield>
+      <subfield code="b">Rowohlt Taschenbuch Verlag</subfield>
+      <subfield code="c">Dezember 2023</subfield>
+    </datafield>
+    <datafield tag="300" ind1=" " ind2=" ">
+      <subfield code="a">379 Seiten</subfield>
+      <subfield code="c">15 cm, 180 g</subfield>
+    </datafield>
+    <datafield tag="336" ind1=" " ind2=" ">
+      <subfield code="a">Text</subfield>
+      <subfield code="b">txt</subfield>
+      <subfield code="2">rdacontent</subfield>
+    </datafield>
+    <datafield tag="337" ind1=" " ind2=" ">
+      <subfield code="a">ohne Hilfsmittel zu benutzen</subfield>
+      <subfield code="b">n</subfield>
+      <subfield code="2">rdamedia</subfield>
+    </datafield>
+    <datafield tag="338" ind1=" " ind2=" ">
+      <subfield code="a">Band</subfield>
+      <subfield code="b">nc</subfield>
+      <subfield code="2">rdacarrier</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="8">5\p</subfield>
+      <subfield code="0">(DE-588)118554700</subfield>
+      <subfield code="0">https://d-nb.info/gnd/118554700</subfield>
+      <subfield code="0">(DE-101)118554700</subfield>
+      <subfield code="a">Humboldt, Alexander &#152;von&#156;</subfield>
+      <subfield code="d">1769-1859</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="8">7\p</subfield>
+      <subfield code="0">(DE-588)104234644</subfield>
+      <subfield code="0">https://d-nb.info/gnd/104234644</subfield>
+      <subfield code="0">(DE-101)104234644</subfield>
+      <subfield code="a">Gauß, Carl Friedrich</subfield>
+      <subfield code="d">1777-1855</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="630" ind1="0" ind2="7">
+      <subfield code="8">3\p</subfield>
+      <subfield code="0">(DE-588)1026671647</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1026671647</subfield>
+      <subfield code="0">(DE-101)1026671647</subfield>
+      <subfield code="a">&#152;Die&#156; Vermessung der Welt</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(Produktform)Hardback</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Alexander von Humboldt</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Carl Friedrich Gauß</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Erfolg</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Historischer Abenteuerroman</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Ironie</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Lateinamerika</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Niedersachsen</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Schwächen</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Sehnsucht</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">rororo Bibliothek</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Geschenkausgabe</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Taschenbibliothek</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Reiselektüre</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">moderne Klassiker</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(VLB-WN)1112: Hardcover, Softcover / Belletristik/Gegenwartsliteratur (ab 1945)</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(VLB-FS)Vermessung</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(VLB-FS)Welt</subfield>
+    </datafield>
+    <datafield tag="655" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)1071854844</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1071854844</subfield>
+      <subfield code="0">(DE-101)1071854844</subfield>
+      <subfield code="a">Fiktionale Darstellung</subfield>
+      <subfield code="2">gnd-content</subfield>
+    </datafield>
+    <datafield tag="655" ind1=" " ind2="7">
+      <subfield code="0">(DE-101)1010836978</subfield>
+      <subfield code="a">Historische Romane und Erzählungen</subfield>
+      <subfield code="2">gatbeg</subfield>
+    </datafield>
+    <datafield tag="655" ind1=" " ind2="7">
+      <subfield code="0">(DE-101)1010008188</subfield>
+      <subfield code="a">Erzählende Literatur: Gegenwartsliteratur ab 1945</subfield>
+      <subfield code="2">gatbeg</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="0">
+      <subfield code="8">4\p</subfield>
+      <subfield code="0">(DE-588)1026671647</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1026671647</subfield>
+      <subfield code="0">(DE-101)1026671647</subfield>
+      <subfield code="D">u</subfield>
+      <subfield code="a">&#152;Die&#156; Vermessung der Welt</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2=" ">
+      <subfield code="5">DE-101</subfield>
+      <subfield code="5">DE-101</subfield>
+    </datafield>
+    <datafield tag="689" ind1="1" ind2="0">
+      <subfield code="8">6\p</subfield>
+      <subfield code="0">(DE-588)118554700</subfield>
+      <subfield code="0">https://d-nb.info/gnd/118554700</subfield>
+      <subfield code="0">(DE-101)118554700</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Humboldt, Alexander &#152;von&#156;</subfield>
+      <subfield code="d">1769-1859</subfield>
+    </datafield>
+    <datafield tag="689" ind1="1" ind2="1">
+      <subfield code="8">8\p</subfield>
+      <subfield code="0">(DE-588)104234644</subfield>
+      <subfield code="0">https://d-nb.info/gnd/104234644</subfield>
+      <subfield code="0">(DE-101)104234644</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Gauß, Carl Friedrich</subfield>
+      <subfield code="d">1777-1855</subfield>
+    </datafield>
+    <datafield tag="689" ind1="1" ind2=" ">
+      <subfield code="5">DE-101</subfield>
+      <subfield code="5">DE-101</subfield>
+    </datafield>
+    <datafield tag="710" ind1="2" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="0">(DE-588)4655865-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4655865-2</subfield>
+      <subfield code="0">(DE-101)962870730</subfield>
+      <subfield code="a">Rowohlt Taschenbuch Verlag</subfield>
+      <subfield code="e">Verlag</subfield>
+      <subfield code="4">pbl</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Druck-Ausgabe</subfield>
+      <subfield code="z">9783499241000</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Druck-Ausgabe</subfield>
+      <subfield code="z">9783499332708</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Online-Ausgabe</subfield>
+      <subfield code="z">9783644000117</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Druck-Ausgabe</subfield>
+      <subfield code="z">9783498035280</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Online-Ausgabe</subfield>
+      <subfield code="z">9783644000124</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Druck-Ausgabe</subfield>
+      <subfield code="z">9783499253034</subfield>
+    </datafield>
+    <datafield tag="850" ind1=" " ind2=" ">
+      <subfield code="a">DE-101a</subfield>
+      <subfield code="a">DE-101b</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">X:MVB</subfield>
+      <subfield code="q">text/html</subfield>
+      <subfield code="u">https://services.dnb.de/plus/idn/1284869776/blurb/</subfield>
+      <subfield code="3">Inhaltstext</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">B:DE-101</subfield>
+      <subfield code="q">application/pdf</subfield>
+      <subfield code="u">https://d-nb.info/1284869776/04</subfield>
+      <subfield code="3">Inhaltsverzeichnis</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">1\p</subfield>
+      <subfield code="a">dnb</subfield>
+      <subfield code="d">20231128</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb</subfield>
+    </datafield>
+    <datafield tag="883" ind1="1" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="a">adb</subfield>
+      <subfield code="d">20230330</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#adb</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">3\p</subfield>
+      <subfield code="a">dnb-pa</subfield>
+      <subfield code="d">20231201</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb-pa</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">4\p</subfield>
+      <subfield code="a">dnb-pa</subfield>
+      <subfield code="d">20231201</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb-pa</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">5\p</subfield>
+      <subfield code="a">dnb-pa</subfield>
+      <subfield code="d">20231201</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb-pa</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">6\p</subfield>
+      <subfield code="a">dnb-pa</subfield>
+      <subfield code="d">20231201</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb-pa</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">7\p</subfield>
+      <subfield code="a">dnb-pa</subfield>
+      <subfield code="d">20231201</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb-pa</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">8\p</subfield>
+      <subfield code="a">dnb-pa</subfield>
+      <subfield code="d">20231201</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb-pa</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">9\p</subfield>
+      <subfield code="a">dnb</subfield>
+      <subfield code="d">20231201</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb</subfield>
+    </datafield>
+    <datafield tag="925" ind1="r" ind2=" ">
+      <subfield code="a">ra</subfield>
+    </datafield>
+    <datafield tag="926" ind1="1" ind2=" ">
+      <subfield code="a">FBA</subfield>
+      <subfield code="o">93</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.5</subfield>
+      <subfield code="x">Moderne und zeitgenössische Belletristik: allgemein und literarisch</subfield>
+    </datafield>
+    <datafield tag="926" ind1="2" ind2=" ">
+      <subfield code="a">FJH</subfield>
+      <subfield code="o">93</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.5</subfield>
+      <subfield code="x">Historische Abenteuerromane</subfield>
+    </datafield>
+    <datafield tag="926" ind1="2" ind2=" ">
+      <subfield code="a">FXR</subfield>
+      <subfield code="o">93</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.5</subfield>
+      <subfield code="x">Belletristik: Themen, Stoffe, Motive: Regionalroman</subfield>
+    </datafield>
+    <datafield tag="926" ind1="2" ind2=" ">
+      <subfield code="a">1DFG-DE-VN</subfield>
+      <subfield code="o">94</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.5</subfield>
+      <subfield code="x">Niedersachsen</subfield>
+    </datafield>
+    <datafield tag="926" ind1="2" ind2=" ">
+      <subfield code="a">1KL</subfield>
+      <subfield code="o">94</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.5</subfield>
+      <subfield code="x">Süd- und Zentralamerika (inklusive Mexiko), Lateinamerika</subfield>
+    </datafield>
+    <datafield tag="926" ind1="2" ind2=" ">
+      <subfield code="a">3MNB</subfield>
+      <subfield code="o">96</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.5</subfield>
+      <subfield code="x">Erste Hälfte 19. Jahrhundert (ca. 1800 bis ca. 1850)</subfield>
+    </datafield>
+  </record></recordData><recordPosition>2</recordPosition></record><record><recordSchema>MARC21-xml</recordSchema><recordPacking>xml</recordPacking><recordData><record xmlns="http://www.loc.gov/MARC21/slim" type="Bibliographic">
+    <leader>00000pam a2200000 c 4500</leader>
+    <controlfield tag="001">1179795369</controlfield>
+    <controlfield tag="003">DE-101</controlfield>
+    <controlfield tag="005">20230125180121.0</controlfield>
+    <controlfield tag="007">tu</controlfield>
+    <controlfield tag="008">190305s2021    gw ||||| |||| 00||||ger  </controlfield>
+    <datafield tag="015" ind1=" " ind2=" ">
+      <subfield code="a">21,A21</subfield>
+      <subfield code="z">19,N11</subfield>
+      <subfield code="2">dnb</subfield>
+    </datafield>
+    <datafield tag="016" ind1="7" ind2=" ">
+      <subfield code="2">DE-101</subfield>
+      <subfield code="a">1179795369</subfield>
+    </datafield>
+    <datafield tag="020" ind1=" " ind2=" ">
+      <subfield code="a">9783110639742</subfield>
+      <subfield code="c">Festeinband : EUR 89.95 (DE), EUR 89.95 (AT)</subfield>
+      <subfield code="9">978-3-11-063974-2</subfield>
+    </datafield>
+    <datafield tag="020" ind1=" " ind2=" ">
+      <subfield code="a">3110639742</subfield>
+      <subfield code="9">3-11-063974-2</subfield>
+    </datafield>
+    <datafield tag="024" ind1="3" ind2=" ">
+      <subfield code="a">9783110639742</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(DE-599)DNB1179795369</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(OCoLC)1238004287</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(OCoLC)1100526123</subfield>
+    </datafield>
+    <datafield tag="040" ind1=" " ind2=" ">
+      <subfield code="a">1145</subfield>
+      <subfield code="b">ger</subfield>
+      <subfield code="c">DE-101</subfield>
+      <subfield code="d">9999</subfield>
+      <subfield code="e">rda</subfield>
+    </datafield>
+    <datafield tag="041" ind1=" " ind2=" ">
+      <subfield code="a">ger</subfield>
+    </datafield>
+    <datafield tag="044" ind1=" " ind2=" ">
+      <subfield code="c">XA-DE-BE</subfield>
+    </datafield>
+    <datafield tag="082" ind1="0" ind2="4">
+      <subfield code="8">3\u</subfield>
+      <subfield code="a">809.393557</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="2">23/ger</subfield>
+    </datafield>
+    <datafield tag="083" ind1="7" ind2=" ">
+      <subfield code="8">4\p</subfield>
+      <subfield code="a">800</subfield>
+      <subfield code="a">000</subfield>
+      <subfield code="a">100</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="2">23sdnb</subfield>
+    </datafield>
+    <datafield tag="085" ind1=" " ind2=" ">
+      <subfield code="8">3\u</subfield>
+      <subfield code="b">809</subfield>
+    </datafield>
+    <datafield tag="085" ind1=" " ind2=" ">
+      <subfield code="8">3\u</subfield>
+      <subfield code="s">808.839</subfield>
+    </datafield>
+    <datafield tag="085" ind1=" " ind2=" ">
+      <subfield code="8">3\u</subfield>
+      <subfield code="z">3C</subfield>
+      <subfield code="s">3557</subfield>
+    </datafield>
+    <datafield tag="100" ind1="1" ind2=" ">
+      <subfield code="8">1\p</subfield>
+      <subfield code="0">(DE-588)173557589</subfield>
+      <subfield code="0">https://d-nb.info/gnd/173557589</subfield>
+      <subfield code="0">(DE-101)173557589</subfield>
+      <subfield code="a">Malinowski, Bernadette</subfield>
+      <subfield code="d">1965-</subfield>
+      <subfield code="e">Verfasser</subfield>
+      <subfield code="4">aut</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="245" ind1="1" ind2="0">
+      <subfield code="a">Literarische Wissenschaftsgeschichte und Wissenschaftstheorie</subfield>
+      <subfield code="b">Kehlmann - Del Giudice - Serres</subfield>
+      <subfield code="c">Bernadette Malinowski</subfield>
+    </datafield>
+    <datafield tag="264" ind1=" " ind2="1">
+      <subfield code="a">Berlin</subfield>
+      <subfield code="b">De Gruyter</subfield>
+      <subfield code="c">[2021]</subfield>
+    </datafield>
+    <datafield tag="300" ind1=" " ind2=" ">
+      <subfield code="a">VII, 535 Seiten</subfield>
+      <subfield code="c">24 cm, 916 g</subfield>
+    </datafield>
+    <datafield tag="336" ind1=" " ind2=" ">
+      <subfield code="a">Text</subfield>
+      <subfield code="b">txt</subfield>
+      <subfield code="2">rdacontent</subfield>
+    </datafield>
+    <datafield tag="337" ind1=" " ind2=" ">
+      <subfield code="a">ohne Hilfsmittel zu benutzen</subfield>
+      <subfield code="b">n</subfield>
+      <subfield code="2">rdamedia</subfield>
+    </datafield>
+    <datafield tag="338" ind1=" " ind2=" ">
+      <subfield code="a">Band</subfield>
+      <subfield code="b">nc</subfield>
+      <subfield code="2">rdacarrier</subfield>
+    </datafield>
+    <datafield tag="490" ind1="1" ind2=" ">
+      <subfield code="a">Literatur- und Naturwissenschaften</subfield>
+      <subfield code="v">Band 6</subfield>
+    </datafield>
+    <datafield tag="600" ind1="0" ind2="7">
+      <subfield code="0">(DE-588)7598282-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/7598282-1</subfield>
+      <subfield code="0">(DE-101)98728908X</subfield>
+      <subfield code="a">@凱曼丹尼爾, Daniel</subfield>
+      <subfield code="d">1975-</subfield>
+      <subfield code="t">&#152;Die&#156; Vermessung der Welt</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="0">(DE-588)1198977159</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1198977159</subfield>
+      <subfield code="0">(DE-101)1198977159</subfield>
+      <subfield code="a">Del Giudice, Daniele</subfield>
+      <subfield code="d">1949-2021</subfield>
+      <subfield code="t">Atlante occidentale</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="0">(DE-588)118858610</subfield>
+      <subfield code="0">https://d-nb.info/gnd/118858610</subfield>
+      <subfield code="0">(DE-101)118858610</subfield>
+      <subfield code="a">Serres, Michel</subfield>
+      <subfield code="d">1930-2019</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4436320-5</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4436320-5</subfield>
+      <subfield code="0">(DE-101)949437425</subfield>
+      <subfield code="a">Wissenschaft</subfield>
+      <subfield code="g">Motiv</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(Produktform)Hardback</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(Zielgruppe)Fachpublikum/ Wissenschaft</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(Zielgruppe)Fachpublikum/ Wissenschaft</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)SCI043000</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)LIT000000: LIT000000 LITERARY CRITICISM / General</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)LIT020000: LIT020000 LITERARY CRITICISM / Comparative Literature</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)LIT024000: LIT024000 LITERARY CRITICISM / Modern / General</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)LIT025020: LIT025020 LITERARY CRITICISM / Subjects &amp; Themes / Nature</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)SCI000000: SCI000000 SCIENCE / General</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BIC subject category)DS: Literature: history &amp; criticism</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BIC subject category)DSA: Literary theory</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BIC subject category)GTG: General studies</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BIC subject category)PD: Science: general issues</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(BISAC Subject Heading)SCI043000</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">(VLB-WN)1562: Hardcover, Softcover / Sprachwissenschaft, Literaturwissenschaft/Allgemeine und Vergleichende Literaturwissenschaft</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Wissenschaftsgeschichte</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Wissenschaftstheorie</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">Literaturwissenschaft</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">moderne Literatur</subfield>
+    </datafield>
+    <datafield tag="653" ind1=" " ind2=" ">
+      <subfield code="a">History of science; epistemology; literary scholarship; modern literature</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="0">
+      <subfield code="0">(DE-588)7598282-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/7598282-1</subfield>
+      <subfield code="0">(DE-101)98728908X</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">@凱曼丹尼爾, Daniel</subfield>
+      <subfield code="d">1975-</subfield>
+      <subfield code="t">&#152;Die&#156; Vermessung der Welt</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="1">
+      <subfield code="0">(DE-588)1198977159</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1198977159</subfield>
+      <subfield code="0">(DE-101)1198977159</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Del Giudice, Daniele</subfield>
+      <subfield code="d">1949-2021</subfield>
+      <subfield code="t">Atlante occidentale</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="2">
+      <subfield code="0">(DE-588)118858610</subfield>
+      <subfield code="0">https://d-nb.info/gnd/118858610</subfield>
+      <subfield code="0">(DE-101)118858610</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Serres, Michel</subfield>
+      <subfield code="d">1930-2019</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="3">
+      <subfield code="0">(DE-588)4436320-5</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4436320-5</subfield>
+      <subfield code="0">(DE-101)949437425</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Wissenschaft</subfield>
+      <subfield code="g">Motiv</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2=" ">
+      <subfield code="5">DE-101</subfield>
+      <subfield code="5">DE-101</subfield>
+    </datafield>
+    <datafield tag="710" ind1="2" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="0">(DE-588)10095502-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/10095502-2</subfield>
+      <subfield code="0">(DE-101)973837799</subfield>
+      <subfield code="a">Walter de Gruyter GmbH &amp; Co. KG</subfield>
+      <subfield code="e">Verlag</subfield>
+      <subfield code="4">pbl</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Online-Ausgabe</subfield>
+      <subfield code="z">9783110642384</subfield>
+    </datafield>
+    <datafield tag="776" ind1="0" ind2="8">
+      <subfield code="i">Erscheint auch als</subfield>
+      <subfield code="n">Online-Ausgabe</subfield>
+      <subfield code="a">Malinowski, Bernadette, 1965-</subfield>
+      <subfield code="t">Literarische Wissenschaftsgeschichte und Wissenschaftstheorie</subfield>
+      <subfield code="d">Berlin/Boston : De Gruyter, 2020</subfield>
+      <subfield code="h">Online-Ressource, 544 Seiten</subfield>
+      <subfield code="w">(DE-101)1228293384</subfield>
+      <subfield code="b">1. Auflage</subfield>
+    </datafield>
+    <datafield tag="830" ind1=" " ind2="0">
+      <subfield code="a">Literatur- und Naturwissenschaften</subfield>
+      <subfield code="v">Band 6</subfield>
+      <subfield code="w">(DE-101)1077579330</subfield>
+      <subfield code="w">(DE-600)2837141-0</subfield>
+      <subfield code="9">16</subfield>
+      <subfield code="7">as</subfield>
+    </datafield>
+    <datafield tag="850" ind1=" " ind2=" ">
+      <subfield code="a">DE-101a</subfield>
+      <subfield code="a">DE-101b</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">X:MVB</subfield>
+      <subfield code="q">text/html</subfield>
+      <subfield code="u">https://services.dnb.de/plus/idn/1179795369/blurb/</subfield>
+      <subfield code="3">Inhaltstext</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">X:MVB</subfield>
+      <subfield code="u">http://www.degruyter.com/search?f_0=isbnissn&amp;q_0=9783110639742&amp;searchTitles=true</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">B:DE-101</subfield>
+      <subfield code="q">application/pdf</subfield>
+      <subfield code="u">https://d-nb.info/1179795369/04</subfield>
+      <subfield code="3">Inhaltsverzeichnis</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">1\p</subfield>
+      <subfield code="a">dnb</subfield>
+      <subfield code="d">20210302</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb</subfield>
+    </datafield>
+    <datafield tag="883" ind1="1" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="a">adb</subfield>
+      <subfield code="d">20211003</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#adb</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">4\p</subfield>
+      <subfield code="a">dnb</subfield>
+      <subfield code="d">20210514</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb</subfield>
+    </datafield>
+    <datafield tag="925" ind1="r" ind2=" ">
+      <subfield code="a">ra</subfield>
+    </datafield>
+    <datafield tag="926" ind1="1" ind2=" ">
+      <subfield code="a">PDM</subfield>
+      <subfield code="o">93</subfield>
+      <subfield code="q">Publisher</subfield>
+      <subfield code="v">1.4</subfield>
+      <subfield code="x">Wissenschaftliche Forschung</subfield>
+    </datafield>
+  </record></recordData><recordPosition>3</recordPosition></record><record><recordSchema>MARC21-xml</recordSchema><recordPacking>xml</recordPacking><recordData><record xmlns="http://www.loc.gov/MARC21/slim" type="Bibliographic">
+    <leader>00000nam a2200000 c 4500</leader>
+    <controlfield tag="001">1206202726</controlfield>
+    <controlfield tag="003">DE-101</controlfield>
+    <controlfield tag="005">20230125180339.0</controlfield>
+    <controlfield tag="007">tu</controlfield>
+    <controlfield tag="008">200310s2019    ii ||||| m||| 00||||ger  </controlfield>
+    <datafield tag="015" ind1=" " ind2=" ">
+      <subfield code="a">20,A37</subfield>
+      <subfield code="a">20,H09</subfield>
+      <subfield code="2">dnb</subfield>
+    </datafield>
+    <datafield tag="016" ind1="7" ind2=" ">
+      <subfield code="2">DE-101</subfield>
+      <subfield code="a">1206202726</subfield>
+    </datafield>
+    <datafield tag="020" ind1=" " ind2=" ">
+      <subfield code="a">9788194402220</subfield>
+      <subfield code="c">Broschur</subfield>
+      <subfield code="9">978-81-944022-2-0</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(DE-599)DNB1206202726</subfield>
+    </datafield>
+    <datafield tag="035" ind1=" " ind2=" ">
+      <subfield code="a">(OCoLC)1176491738</subfield>
+    </datafield>
+    <datafield tag="040" ind1=" " ind2=" ">
+      <subfield code="a">1180</subfield>
+      <subfield code="b">ger</subfield>
+      <subfield code="c">DE-101</subfield>
+      <subfield code="d">9999</subfield>
+      <subfield code="e">rda</subfield>
+    </datafield>
+    <datafield tag="041" ind1=" " ind2=" ">
+      <subfield code="a">ger</subfield>
+    </datafield>
+    <datafield tag="044" ind1=" " ind2=" ">
+      <subfield code="c">XB-IN</subfield>
+    </datafield>
+    <datafield tag="082" ind1="0" ind2="4">
+      <subfield code="8">1\u</subfield>
+      <subfield code="a">833.920911</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="2">23/ger</subfield>
+    </datafield>
+    <datafield tag="083" ind1="7" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="a">830</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="2">23sdnb</subfield>
+    </datafield>
+    <datafield tag="085" ind1=" " ind2=" ">
+      <subfield code="8">1\u</subfield>
+      <subfield code="b">833</subfield>
+    </datafield>
+    <datafield tag="085" ind1=" " ind2=" ">
+      <subfield code="8">1\u</subfield>
+      <subfield code="z">3C</subfield>
+      <subfield code="s">11</subfield>
+    </datafield>
+    <datafield tag="090" ind1=" " ind2=" ">
+      <subfield code="a">b</subfield>
+    </datafield>
+    <datafield tag="100" ind1="1" ind2=" ">
+      <subfield code="0">(DE-588)1203073577</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1203073577</subfield>
+      <subfield code="0">(DE-101)1203073577</subfield>
+      <subfield code="a">Pathak, Shrikant Arun</subfield>
+      <subfield code="d">1982-</subfield>
+      <subfield code="e">Verfasser</subfield>
+      <subfield code="4">aut</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="245" ind1="1" ind2="0">
+      <subfield code="a">Alles aufs Spiel gesetzt: Realität, Geschichte und Fiktion in der Gegenwart</subfield>
+      <subfield code="b">eine Analyse von Metafiktion, Hyperrealität und Stilnachahmung in ausgewählten Romanen von Christian Kracht, Timur Vermes und Daniel Kehlmann</subfield>
+      <subfield code="c">vorgelegt von Shrikant Arun Pathak</subfield>
+    </datafield>
+    <datafield tag="264" ind1=" " ind2="1">
+      <subfield code="a">Pune</subfield>
+      <subfield code="b">Kalasakta</subfield>
+      <subfield code="c">2019</subfield>
+    </datafield>
+    <datafield tag="300" ind1=" " ind2=" ">
+      <subfield code="a">348 Seiten</subfield>
+      <subfield code="c">21 cm</subfield>
+    </datafield>
+    <datafield tag="336" ind1=" " ind2=" ">
+      <subfield code="a">Text</subfield>
+      <subfield code="b">txt</subfield>
+      <subfield code="2">rdacontent</subfield>
+    </datafield>
+    <datafield tag="337" ind1=" " ind2=" ">
+      <subfield code="a">ohne Hilfsmittel zu benutzen</subfield>
+      <subfield code="b">n</subfield>
+      <subfield code="2">rdamedia</subfield>
+    </datafield>
+    <datafield tag="338" ind1=" " ind2=" ">
+      <subfield code="a">Band</subfield>
+      <subfield code="b">nc</subfield>
+      <subfield code="2">rdacarrier</subfield>
+    </datafield>
+    <datafield tag="502" ind1=" " ind2=" ">
+      <subfield code="b">Dissertation</subfield>
+      <subfield code="c">Universität Vechta</subfield>
+      <subfield code="d">2019</subfield>
+    </datafield>
+    <datafield tag="600" ind1="0" ind2="7">
+      <subfield code="0">(DE-588)7598282-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/7598282-1</subfield>
+      <subfield code="0">(DE-101)98728908X</subfield>
+      <subfield code="a">@凱曼丹尼爾, Daniel</subfield>
+      <subfield code="d">1975-</subfield>
+      <subfield code="t">&#152;Die&#156; Vermessung der Welt</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="0">(DE-588)1047308436</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1047308436</subfield>
+      <subfield code="0">(DE-101)1047308436</subfield>
+      <subfield code="a">Kracht, Christian</subfield>
+      <subfield code="d">1966-</subfield>
+      <subfield code="t">Imperium</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="600" ind1="1" ind2="7">
+      <subfield code="0">(DE-588)1081959878</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1081959878</subfield>
+      <subfield code="0">(DE-101)1081959878</subfield>
+      <subfield code="a">Vermes, Timur</subfield>
+      <subfield code="d">1967-</subfield>
+      <subfield code="t">Er ist wieder da</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4127689-9</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4127689-9</subfield>
+      <subfield code="0">(DE-101)041276892</subfield>
+      <subfield code="a">Metafiktion</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4074271-4</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4074271-4</subfield>
+      <subfield code="0">(DE-101)040742717</subfield>
+      <subfield code="a">Literarischer Stil</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4114051-5</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4114051-5</subfield>
+      <subfield code="0">(DE-101)041140516</subfield>
+      <subfield code="a">Intertextualität</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="650" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4221493-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4221493-2</subfield>
+      <subfield code="0">(DE-101)042214939</subfield>
+      <subfield code="a">Wirklichkeit</subfield>
+      <subfield code="g">Motiv</subfield>
+      <subfield code="9">rswk-swf</subfield>
+      <subfield code="2">gnd</subfield>
+    </datafield>
+    <datafield tag="655" ind1=" " ind2="7">
+      <subfield code="0">(DE-588)4113937-9</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4113937-9</subfield>
+      <subfield code="0">(DE-101)041139372</subfield>
+      <subfield code="a">Hochschulschrift</subfield>
+      <subfield code="2">gnd-content</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="0">
+      <subfield code="0">(DE-588)7598282-1</subfield>
+      <subfield code="0">https://d-nb.info/gnd/7598282-1</subfield>
+      <subfield code="0">(DE-101)98728908X</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">@凱曼丹尼爾, Daniel</subfield>
+      <subfield code="d">1975-</subfield>
+      <subfield code="t">&#152;Die&#156; Vermessung der Welt</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="1">
+      <subfield code="0">(DE-588)1047308436</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1047308436</subfield>
+      <subfield code="0">(DE-101)1047308436</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Kracht, Christian</subfield>
+      <subfield code="d">1966-</subfield>
+      <subfield code="t">Imperium</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="2">
+      <subfield code="0">(DE-588)1081959878</subfield>
+      <subfield code="0">https://d-nb.info/gnd/1081959878</subfield>
+      <subfield code="0">(DE-101)1081959878</subfield>
+      <subfield code="D">p</subfield>
+      <subfield code="a">Vermes, Timur</subfield>
+      <subfield code="d">1967-</subfield>
+      <subfield code="t">Er ist wieder da</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="3">
+      <subfield code="0">(DE-588)4127689-9</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4127689-9</subfield>
+      <subfield code="0">(DE-101)041276892</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Metafiktion</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="4">
+      <subfield code="0">(DE-588)4074271-4</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4074271-4</subfield>
+      <subfield code="0">(DE-101)040742717</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Literarischer Stil</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="5">
+      <subfield code="0">(DE-588)4114051-5</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4114051-5</subfield>
+      <subfield code="0">(DE-101)041140516</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Intertextualität</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2="6">
+      <subfield code="0">(DE-588)4221493-2</subfield>
+      <subfield code="0">https://d-nb.info/gnd/4221493-2</subfield>
+      <subfield code="0">(DE-101)042214939</subfield>
+      <subfield code="D">s</subfield>
+      <subfield code="a">Wirklichkeit</subfield>
+      <subfield code="g">Motiv</subfield>
+    </datafield>
+    <datafield tag="689" ind1="0" ind2=" ">
+      <subfield code="5">DE-101</subfield>
+      <subfield code="5">DE-101</subfield>
+    </datafield>
+    <datafield tag="850" ind1=" " ind2=" ">
+      <subfield code="a">DE-101a</subfield>
+      <subfield code="a">DE-101b</subfield>
+    </datafield>
+    <datafield tag="856" ind1="4" ind2="2">
+      <subfield code="m">B:DE-101</subfield>
+      <subfield code="q">application/pdf</subfield>
+      <subfield code="u">https://d-nb.info/1206202726/04</subfield>
+      <subfield code="3">Inhaltsverzeichnis</subfield>
+    </datafield>
+    <datafield tag="883" ind1="2" ind2=" ">
+      <subfield code="8">2\p</subfield>
+      <subfield code="a">dnb</subfield>
+      <subfield code="d">20200831</subfield>
+      <subfield code="q">DE-101</subfield>
+      <subfield code="u">https://d-nb.info/provenance/plan#dnb</subfield>
+    </datafield>
+    <datafield tag="925" ind1="r" ind2=" ">
+      <subfield code="a">ra</subfield>
+    </datafield>
+  </record></recordData><recordPosition>4</recordPosition></record></records><nextRecordPosition>5</nextRecordPosition><echoedSearchRetrieveRequest><version>1.1</version><query>WOE="vermessung" and WOE="welt" and WOE="kehlmann" and mat=books and spr=ger</query><xQuery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/><maximumRecords>4</maximumRecords><recordSchema>MARC21-xml</recordSchema></echoedSearchRetrieveRequest></searchRetrieveResponse>

@@ -1,0 +1,195 @@
+{
+ "size": 92,
+ "entries": [
+  {
+   "identifiers": {
+    "goodreads": [
+     "6956433"
+    ],
+    "librarything": [
+     "23117"
+    ]
+   },
+   "title": "La Main Gauche De La Nuit",
+   "publish_date": "1969",
+   "publishers": [
+    "Editions Robert Laffont"
+   ],
+   "isbn_13": [
+    "9782266014632"
+   ],
+   "physical_format": "Paperback",
+   "isbn_10": [
+    "2266014633"
+   ],
+   "type": {
+    "key": "/type/edition"
+   },
+   "source_records": [
+    "amazon:2266014633"
+   ],
+   "key": "/books/OL12509193M",
+   "works": [
+    {
+     "key": "/works/OL59800W"
+    }
+   ],
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "covers": [
+    15286571
+   ],
+   "number_of_pages": 318,
+   "latest_revision": 9,
+   "revision": 9,
+   "created": {
+    "type": "/type/datetime",
+    "value": "2008-04-30T20:50:18.033121"
+   },
+   "last_modified": {
+    "type": "/type/datetime",
+    "value": "2026-12-01T16:48:33.987999"
+   }
+  },
+  {
+   "type": {
+    "key": "/type/edition"
+   },
+   "title": "La main gauche de la nuit",
+   "source_records": [
+    "amazon:2253021490"
+   ],
+   "isbn_10": [
+    "2253021490"
+   ],
+   "isbn_13": [
+    "9782253021490"
+   ],
+   "physical_format": "hardcover",
+   "full_title": "La main gauche de la nuit",
+   "covers": [
+    11727865
+   ],
+   "works": [
+    {
+     "key": "/works/OL59800W"
+    }
+   ],
+   "key": "/books/OL33036131M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publishers": [
+    "Laffont"
+   ],
+   "number_of_pages": 409,
+   "latest_revision": 5,
+   "revision": 5,
+   "created": {
+    "type": "/type/datetime",
+    "value": "2021-08-20T16:02:54.011980"
+   },
+   "last_modified": {
+    "type": "/type/datetime",
+    "value": "2026-12-01T16:49:51.955425"
+   }
+  },
+  {
+   "identifiers": {
+    "wikidata": [
+     "Q106508710"
+    ]
+   },
+   "title": "La Main Gauche de La Nuit (Ldp Science Fic) (French Edition)",
+   "authors": [
+    {
+     "key": "/authors/OL31353A"
+    }
+   ],
+   "publish_date": "Jun 01, 2006",
+   "publishers": [
+    "Livre de Poche"
+   ],
+   "source_records": [
+    "amazon:2253113166"
+   ],
+   "covers": [
+    8512913
+   ],
+   "isbn_13": [
+    "9782253113164"
+   ],
+   "isbn_10": [
+    "2253113166"
+   ],
+   "type": {
+    "key": "/type/edition"
+   },
+   "key": "/books/OL26837444M",
+   "works": [
+    {
+     "key": "/works/OL59800W"
+    }
+   ],
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "latest_revision": 5,
+   "revision": 5,
+   "created": {
+    "type": "/type/datetime",
+    "value": "2019-04-05T18:27:25.079604"
+   },
+   "last_modified": {
+    "type": "/type/datetime",
+    "value": "2026-11-22T19:41:02.031694"
+   }
+  },
+  {
+   "works": [
+    {
+     "key": "/works/OL59800W"
+    }
+   ],
+   "title": "The Left Hand of Darkness",
+   "publishers": [
+    "Weidenfield & Nicolson"
+   ],
+   "publish_date": "2026",
+   "key": "/books/OL62675099M",
+   "type": {
+    "key": "/type/edition"
+   },
+   "covers": [
+    15265232
+   ],
+   "isbn_13": [
+    "9781399638319"
+   ],
+   "copyright_date": "1969",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 336,
+   "latest_revision": 4,
+   "revision": 4,
+   "created": {
+    "type": "/type/datetime",
+    "value": "2026-10-15T13:17:46.727873"
+   },
+   "last_modified": {
+    "type": "/type/datetime",
+    "value": "2026-12-01T09:11:05.637312"
+   }
+  }
+ ]
+}

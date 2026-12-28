@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% from "_cover.html" import cover %}
+{% from "_details.html" import details %}
+{% from "_read_fields.html" import read_fields %}
+{% block title %}{{ book.title }} · Booooks{% endblock %}
+{% block main %}
+<article class="book">
+  <div class="book-cover" aria-hidden="true">{{ cover(book) }}</div>
+  <div class="book-text">
+    {% if cover_failed %}<p class="error" role="alert">The book was saved, but its cover could not be downloaded.</p>{% endif %}
+    {{ details(book) }}
+
+    <div class="actions">
+      <a class="button" href="/books/{{ book.id }}/edit">Edit</a>
+      <a href="/add?{{ {'book': book.id, 'q': book.isbn13 or ([book.title] + book.authors[:1]) | join(' ')} | urlencode }}">Find details online</a>
+      <details>
+        <summary>Delete</summary>
+        <form method="post" action="/books/{{ book.id }}/delete">
+          <p>Delete this book from your shelf? This cannot be undone.</p>
+          <button class="danger">Delete book</button>
+        </form>
+      </details>
+    </div>
+
+    <section id="reading">
+      <h2>My notes</h2>
+      <form method="post" action="/books/{{ book.id }}/reading" class="notes" data-guard>
+        {% if reading_failed %}<p class="error" role="alert">Not saved. Please check the date.</p>{% endif %}
+        {{ read_fields(reading) }}
+        <fieldset class="rating">
+          <legend>Rating</legend>
+          {% for stars in range(1, 6) %}
+          <label title="{{ stars }} of 5"><input class="visually-hidden" type="radio" name="rating" value="{{ stars }}" aria-label="{{ stars }} of 5 stars"{% if reading.rating == stars | string %} checked{% endif %}><span aria-hidden="true">★</span></label>
+          {% endfor %}
+          <label class="no-rating"><input class="visually-hidden" type="radio" name="rating" value=""{% if not reading.rating %} checked{% endif %}><span>No rating</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="comments">Comments</label>
+          <textarea id="comments" name="comments" rows="4">
+{{ reading.comments }}</textarea>
+        </div>
+        <div class="actions">
+          <button>Save notes</button>
+          {% if saved %}<p class="saved" role="status">Saved</p>{% endif %}
+        </div>
+      </form>
+    </section>
+
+    {% macro quote_fields(id, text="", page="") %}
+    <div class="field">
+      <label for="{{ id }}-text">Quote</label>
+      <textarea id="{{ id }}-text" name="text" rows="3" required>
+{{ text }}</textarea>
+    </div>
+    <div class="field quote-page">
+      <label for="{{ id }}-page">Page <span class="hint">optional</span></label>
+      <input id="{{ id }}-page" name="page" value="{{ page }}" maxlength="30">
+    </div>
+    {% endmacro %}
+
+    <section id="quotes">
+      <h2>Quotes</h2>
+      {% for quote in book.quotes %}
+      <figure>
+        <blockquote>{{ quote.text }}</blockquote>
+        {% if quote.page %}<figcaption class="hint">Page {{ quote.page }}</figcaption>{% endif %}
+        <details>
+          <summary>Edit</summary>
+          <form method="post" action="/books/{{ book.id }}/quotes/{{ quote.id }}" class="notes" data-guard>
+            {{ quote_fields("quote-%d" % quote.id, quote.text, quote.page or "") }}
+            <div class="actions">
+              <button>Save quote</button>
+              <button class="plain" formnovalidate formaction="/books/{{ book.id }}/quotes/{{ quote.id }}/delete">Delete quote</button>
+            </div>
+          </form>
+        </details>
+      </figure>
+      {% endfor %}
+      <details{% if not book.quotes %} open{% endif %}>
+        <summary>Add a quote</summary>
+        <form method="post" action="/books/{{ book.id }}/quotes" class="notes" data-guard>
+          {{ quote_fields("new-quote") }}
+          <div class="actions"><button>Add quote</button></div>
+        </form>
+      </details>
+    </section>
+  </div>
+</article>
+{% endblock %}

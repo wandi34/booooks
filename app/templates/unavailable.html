@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block title %}No answer · Booooks{% endblock %}
+{% block main %}
+<div class="page">
+  <h1>No answer from {{ source }}</h1>
+  <p role="alert">Nothing was saved. Please try again in a moment{% if not replacing %}, or <a href="/books/new">enter the book by hand</a>{% endif %}.</p>
+</div>
+{% endblock %}

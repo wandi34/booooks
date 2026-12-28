@@ -1,0 +1,24 @@
+{% macro tile(title, authors, number, tag="p") %}
+<div class="cover cover-{{ number % 6 }}">
+  <{{ tag }} class="cover-title">{{ title }}</{{ tag }}>
+  <p class="cover-author">{{ authors | join(", ") }}</p>
+</div>
+{% endmacro %}
+
+{# The cover of a book on the shelf #}
+{% macro cover(book, tag="p") %}
+{% if book.cover_path %}
+<img class="cover-image" src="/books/{{ book.id }}/cover?v={{ book.cover_path }}" alt="" loading="lazy">
+{% else %}
+{{ tile(book.title, book.authors, book.id, tag) }}
+{% endif %}
+{% endmacro %}
+
+{# The cover of a book found online #}
+{% macro match_cover(match, size) %}
+{% if match.cover_id %}
+<img class="cover-image" src="{{ match.cover_url(size) }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+{% else %}
+{{ tile(match.title, match.authors, match.title | length) }}
+{% endif %}
+{% endmacro %}

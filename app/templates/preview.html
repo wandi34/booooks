@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% from "_cover.html" import match_cover %}
+{% from "_details.html" import details %}
+{% from "_read_fields.html" import read_fields %}
+{% block title %}{{ match.title }} · Booooks{% endblock %}
+{% block main %}
+<article class="book">
+  <div class="book-cover" aria-hidden="true">{{ match_cover(match, "L") }}</div>
+  <div class="book-text">
+    {{ details(match) }}
+
+    {% if duplicate %}
+    <p role="alert">This ISBN is already on your shelf: <a href="/books/{{ duplicate.id }}">{{ duplicate.title }}</a></p>
+    {% else %}
+    <form method="post" data-wait action="/add{% if replacing %}?book={{ replacing.id }}{% endif %}">
+      <input type="hidden" name="source" value="{{ match.source }}">
+      <input type="hidden" name="id" value="{{ match.source_id }}">
+      {% if replacing %}
+      <p>This replaces the details of <a href="/books/{{ replacing.id }}">{{ replacing.title }}</a>. Details missing here are kept.</p>
+      <button>Use these details</button>
+      {% else %}
+      <label class="check"><input type="checkbox" name="owned_print"> I own it in print</label>
+      {{ read_fields({}) }}
+      <button>Add to shelf</button>
+      {% endif %}
+    </form>
+    {% endif %}
+    {% if match.work_id %}
+    <p><a href="/add/editions?work={{ match.work_id }}{% if replacing %}&amp;book={{ replacing.id }}{% endif %}">Choose a different edition</a></p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}
