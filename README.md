@@ -209,3 +209,17 @@ PGHOST=127.0.0.1 PGPORT=5433 PGUSER=postgres PGPASSWORD=test PGDATABASE=booooks_
 
 podman stop booooks-test
 ```
+
+## Releases
+
+On GitHub, open **Actions**, choose **Release** and press **Run workflow**, or run `gh workflow run release.yaml`. This tests the app, publishes it as a container image at `ghcr.io/wandi34/booooks`, and creates a tag and a release with notes.
+
+The version follows from the [conventional commits](https://www.conventionalcommits.org) since the last release. The most important commit decides, and the version goes up once per release:
+
+| Commit | Example | Version |
+|---|---|---|
+| Breaking change: `!` before the colon, or a `BREAKING CHANGE:` footer | `feat!: replace the login` | 1.4.2 → 2.0.0 |
+| `feat` | `feat: add a wish list` | 1.4.2 → 1.5.0 |
+| `fix` and all others | `fix: sort umlauts` | 1.4.2 → 1.4.3 |
+
+To see the next version without releasing: `python3 scripts/next_version.py`
