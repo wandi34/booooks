@@ -32,8 +32,11 @@ OPF = """<package xmlns="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org
 def root(db):
     yield scanner.ROOT
     for entry in scanner.ROOT.iterdir():
-        entry.chmod(0o700)
-        shutil.rmtree(entry) if entry.is_dir() else entry.unlink()
+        if entry.is_dir() and not entry.is_symlink():
+            entry.chmod(0o700)
+            shutil.rmtree(entry)
+        else:
+            entry.unlink()
 
 
 def make_epub(path, title="Winter", identifier="urn:isbn:9783453315945"):
