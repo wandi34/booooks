@@ -1,3 +1,5 @@
+![Booooks – a minimalist digital bookshelf](docs/banner.png)
+
 # Booooks
 
 A minimalist digital bookshelf. The full plan is in [PLAN.md](PLAN.md).

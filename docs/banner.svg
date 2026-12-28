@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="Booooks – a minimalist digital bookshelf">
+  <!-- Source of banner.png -->
+  <rect width="1280" height="360" rx="24" fill="#2f4a43"/>
+  <text x="88" y="188" fill="#f3ead8" font-family="system-ui, sans-serif" font-size="112" font-weight="700" letter-spacing="-3">Booooks</text>
+  <text x="94" y="246" fill="#c9d3c8" font-family="system-ui, sans-serif" font-size="32">A minimalist digital bookshelf</text>
+  <svg x="850" y="0" width="360" height="360" viewBox="76 66 360 360">
+  <rect x="107" y="150" width="62" height="212" rx="7" fill="#f3ead8"/>
+  <rect x="177" y="122" width="62" height="240" rx="7" fill="#c4574a"/>
+  <rect x="247" y="166" width="62" height="196" rx="7" fill="#e3ab45"/>
+  <g transform="rotate(-10 346 362)"><rect x="346" y="138" width="62" height="224" rx="7" fill="#8fb3c4"/><circle cx="377" cy="184" r="14" fill="none" stroke="#24221f" stroke-width="9"/></g>
+  <g fill="none" stroke="#24221f" stroke-width="9"><circle cx="138" cy="196" r="14"/><circle cx="208" cy="168" r="14"/><circle cx="278" cy="212" r="14"/></g>
+  <rect x="91" y="362" width="330" height="16" rx="8" fill="#f3ead8"/>
+  </svg>
+</svg>

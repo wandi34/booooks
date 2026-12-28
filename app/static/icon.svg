@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#faf9f7"/>
-  <rect x="128" y="140" width="60" height="220" rx="6" fill="#6b2f2b"/>
-  <rect x="196" y="116" width="52" height="244" rx="6" fill="#2d3f5c"/>
-  <rect x="256" y="156" width="66" height="204" rx="6" fill="#2f4a43"/>
-  <rect x="332" y="132" width="50" height="230" rx="6" fill="#6a4a1f" transform="rotate(-9 357 360)"/>
-  <rect x="112" y="364" width="288" height="16" rx="6" fill="#24221f"/>
+  <!-- Four books for the four o's. All inside the circle that Android may cut out. -->
+  <rect width="512" height="512" fill="#2f4a43"/>
+  <rect x="107" y="150" width="62" height="212" rx="7" fill="#f3ead8"/>
+  <rect x="177" y="122" width="62" height="240" rx="7" fill="#c4574a"/>
+  <rect x="247" y="166" width="62" height="196" rx="7" fill="#e3ab45"/>
+  <g transform="rotate(-10 346 362)"><rect x="346" y="138" width="62" height="224" rx="7" fill="#8fb3c4"/><circle cx="377" cy="184" r="14" fill="none" stroke="#24221f" stroke-width="9"/></g>
+  <g fill="none" stroke="#24221f" stroke-width="9"><circle cx="138" cy="196" r="14"/><circle cx="208" cy="168" r="14"/><circle cx="278" cy="212" r="14"/></g>
+  <rect x="91" y="362" width="330" height="16" rx="8" fill="#f3ead8"/>
 </svg>
