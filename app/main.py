@@ -1,4 +1,6 @@
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
@@ -9,7 +11,8 @@ from sqlalchemy.orm import Session
 
 from app import auth
 from app.db import get_db
-from app.routes import add, books, reading
+from app.ebooks import scanner
+from app.routes import add, books, inbox, reading
 from app.templating import templates
 
 BASE_DIR = Path(__file__).parent
@@ -34,8 +37,15 @@ def require_login(request: Request, db: Db) -> None:
     request.state.user = user
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    scanner.start()
+    yield
+
+
 app = FastAPI(
     title="Booooks",
+    lifespan=lifespan,
     dependencies=[Depends(require_login)],
     docs_url=None,
     redoc_url=None,
@@ -45,6 +55,7 @@ app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(books.router)
 app.include_router(add.router)
 app.include_router(reading.router)
+app.include_router(inbox.router)
 throttle = auth.LoginThrottle()
 
 

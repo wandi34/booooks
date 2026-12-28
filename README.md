@@ -2,7 +2,7 @@
 
 A minimalist digital bookshelf. The full plan is in [PLAN.md](PLAN.md).
 
-**Current state:** books can be found online or entered by hand and have a read date, rating, comments and quotes (milestone 4). Ebooks come next.
+**Current state:** find books online or enter them by hand, link your ebooks, and keep read dates, ratings, comments and quotes (milestone 5). Search, filters and sorting for the shelf come next.
 
 ## Start
 
@@ -65,24 +65,33 @@ Good to know:
 
 **Add book** searches Open Library and the Deutsche Nationalbibliothek by title, author or ISBN. The first language set in your browser is preferred, then English, then all others.
 
+Descriptions come from Open Library, where most are English. If the book or your browser is German, a German text from the Deutsche Nationalbibliothek is used when there is one. To get it for a book that is already on your shelf, use **Find details online** on its page.
+
 Your search words are sent to both services. While you choose a book, your browser loads the cover previews directly from Open Library; covers of saved books are stored in the app. If you set `METADATA_CONTACT` in `.env`, it is sent to Open Library with every request, which allows more requests per second.
 
 For a book you entered by hand, **Find details online** on its page fetches the cover and other details.
 
-## Ebook directory
+## Ebooks
 
-Set `EBOOK_DIR` in `.env` to the absolute path of your ebooks. It is mounted read-only at `/ebooks`. **The app does not use it yet**; ebooks will appear on the shelf with milestone 5.
+Set `EBOOK_DIR` in `.env` to the absolute path of your ebooks, then run `podman compose down` and `podman compose up -d`. Without it, the `ebooks` directory of this project is used.
 
-Apply the change and check that the app sees your files:
+The app looks for EPUB, PDF, MOBI, AZW and AZW3 files, including in subdirectories: at start, every hour (`SCAN_INTERVAL_MINUTES`) and when you press **Scan now** in the **Inbox**. It never changes your files.
 
-```sh
-podman compose down
-podman compose up -d
-podman compose exec app ls -l /ebooks
-```
+New files wait in the inbox until you decide which book they belong to:
 
+- **Find online** searches for the book and links the file to the match you choose.
+- **Link to …** appears if a book on your shelf seems to fit.
+- **More options** lets you choose any book on your shelf, add a book from the details stored in the file, or ignore the file.
+
+The page of a book then offers the file for download. A book can have several files, for example an EPUB and a PDF.
+
+Good to know:
+
+- Renamed and moved files stay linked. If a file disappears, the book and your notes stay.
+- If the whole directory is empty or unreadable, nothing is changed.
+- Hidden files, symbolic links and names that are not valid UTF-8 are skipped.
 - Choose a directory that only contains books. On systems with SELinux, its files are relabelled so the container may read them.
-- The files must be readable for all users. If they are not: `chmod -R o+rX /path/to/your/ebooks`
+- The files must be readable for all users. If some are not: `chmod -R o+rX /path/to/your/ebooks`
 
 ## Access from other devices
 

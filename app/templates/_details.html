@@ -19,7 +19,7 @@
     ("Pages", book.page_count),
     ("Language", book.language),
     ("ISBN", book.isbn13),
-    ("Owned", "In print" if book.owned_print else None),
+    ("Owned", book.owned),
     ("Read", (book.read_on.strftime("%-d %B %Y") if book.read_on else "Yes, date unknown") if book.is_read else None),
   ] if value %}
   <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>

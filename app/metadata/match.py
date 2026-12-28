@@ -26,6 +26,7 @@ class Match:
     work_id: str | None = None
     work_title: str | None = None
     edition_count: int = 0
+    has_blurb: bool = False  # the DNB has a German description
 
     def cover_url(self, size: str) -> str | None:
         if not self.cover_id:

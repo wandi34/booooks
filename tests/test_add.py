@@ -5,7 +5,8 @@ import pytest
 from sqlalchemy import select
 
 from app import covers, metadata
-from app.metadata import languages, openlibrary, web
+from app.metadata import dnb, languages, openlibrary, web
+from app.metadata.match import Match
 from app.models import Book
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -221,3 +222,37 @@ def test_results_are_cached(online):
     assert web.fetch(OL) == b"{}"
     del online[OL]
     assert web.fetch(OL) == b"{}"
+
+
+BLURB = "https://services.dnb.de/plus/idn/"
+BLURB_PAGE = """<html><body><div><p>Auf&#160;dem Planeten <b>Winter</b>.</p><br/>Zweiter Absatz<br/>
+<br/>Quelle/Source: <a href="https://buchhandel.de/">buchhandel.de</a></div></body></html>""".encode()
+
+
+def test_german_description(online):
+    online[DNB] = fixture("dnb_isbn.xml")
+    online[BLURB + "1044715499"] = BLURB_PAGE
+    match = metadata.get("dnb", "1044715499", "en")
+    assert match.description == (
+        "Auf dem Planeten Winter.\n\nZweiter Absatz\n\nQuelle: buchhandel.de"
+    )
+
+
+def test_german_description_from_another_edition(online):
+    online[DNB] = fixture("dnb_isbn.xml")
+    online[BLURB] = BLURB_PAGE
+    book = Match("openlibrary", "OL1M", "Die linke Hand der Dunkelheit: Roman", isbn13="1")
+    book.authors = ["Ursula K. Le Guin"]
+    assert dnb.german_description(book).startswith("Auf dem Planeten")
+    book.authors = ["Somebody Else"]
+    assert dnb.german_description(book) is None
+    book.title, book.authors = "Winter", ["Ursula K. Le Guin"]
+    assert dnb.german_description(book) is None
+
+
+@pytest.mark.parametrize("answer", [404, 500, b"<html></html>"])
+def test_description_is_kept_without_a_german_one(sources, answer):
+    sources[DNB] = fixture("dnb_isbn.xml")
+    sources[BLURB] = answer
+    match = metadata.get("openlibrary", "OL7525849M", "de")
+    assert "Kim Stanley Robinson" in match.description

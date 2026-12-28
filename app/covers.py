@@ -26,15 +26,23 @@ def download(url: str) -> str | None:
                 data += chunk
                 if len(data) > MAX_BYTES:
                     raise ValueError("The image is too large.")
-        suffix = next(
-            (suffix for start, suffix in _SIGNATURES.items() if data.startswith(start)), None
-        )
-        if suffix is None:
-            raise ValueError("The file is not a JPEG or PNG image.")
-        name = uuid.uuid4().hex + suffix
+    except (httpx.HTTPError, ValueError):
+        logger.warning("Could not download the cover %s", url, exc_info=True)
+        return None
+    return store(bytes(data))
+
+
+def store(data: bytes) -> str | None:
+    """Store the image and return its file name, or None if that failed."""
+    suffix = next((s for start, s in _SIGNATURES.items() if data.startswith(start)), None)
+    if suffix is None:
+        logger.warning("A cover is not a JPEG or PNG image")
+        return None
+    name = uuid.uuid4().hex + suffix
+    try:
         (COVER_DIR / name).write_bytes(data)
-    except (httpx.HTTPError, OSError, ValueError):
-        logger.warning("Could not store the cover %s", url, exc_info=True)
+    except OSError:
+        logger.warning("Could not store a cover", exc_info=True)
         return None
     return name
 

@@ -3,6 +3,7 @@
 <header class="bar">
   <a class="logo" href="/">Booooks</a>
   <nav>
+    <a href="/inbox">Inbox{% if inbox_count %} ({{ inbox_count }}){% endif %}</a>
     <a href="/add">Add book</a>
     <form method="post" action="/logout"><button class="plain">Log out</button></form>
   </nav>

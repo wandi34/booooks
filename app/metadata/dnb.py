@@ -1,5 +1,6 @@
 """Deutsche Nationalbibliothek: https://www.dnb.de/sru (MARC 21 records)"""
 
+import html
 import re
 from xml.etree import ElementTree
 
@@ -9,6 +10,8 @@ from app.metadata.match import Match, SourceError
 
 SOURCE = "dnb"
 URL = "https://services.dnb.de/sru/dnb"
+BLURB_URL = "https://services.dnb.de/plus/idn/{}/blurb/"
+MAX_BLURBS = 3
 MAX_RESULTS = 30
 
 _SRW = "{http://www.loc.gov/zing/srw/}"
@@ -77,6 +80,7 @@ def _from_record(record: ElementTree.Element) -> Match | None:
         publisher=first("264", "b"),
         language=languages.name(first("041", "a")),
         page_count=int(pages[1]) if pages and int(pages[1]) else None,
+        has_blurb=any("/blurb" in values.get("u", "") for values in subfields("856")),
     )
 
 
@@ -98,3 +102,51 @@ def get(record_id: str) -> Match | None:
     if not re.fullmatch(r"[0-9]{1,12}[0-9X]", record_id):
         return None
     return next((match for match in _query(f"IDN={record_id}")), None)
+
+
+def german_description(book: Match) -> str | None:
+    """The blurb of this edition, or else of another German edition of the same book."""
+
+    def words(text: str) -> list[str]:
+        return re.findall(r"\w+", text.lower())
+
+    title = words(book.title.split(":")[0])
+    surnames = {words(author)[-1] for author in book.authors if words(author)}
+
+    def same_book(other: Match) -> bool:
+        others = {word for author in other.authors for word in words(author)}
+        return words(other.title.split(":")[0]) == title and bool(surnames & others)
+
+    tried: set[str] = set()
+
+    def first_blurb(records: list[Match]) -> str | None:
+        for record in records:
+            if not record.has_blurb or record.source_id in tried or len(tried) >= MAX_BLURBS:
+                continue
+            tried.add(record.source_id)
+            if text := _blurb(record.source_id):
+                return text
+        return None
+
+    if book.isbn13 and (text := first_blurb(search_isbn(book.isbn13))):
+        return text
+    if not title or not surnames:
+        return None
+    terms = " and ".join(f'WOE="{word}"' for word in [*title, min(surnames)])
+    editions = [record for record in _query(f"{terms} and spr=ger") if same_book(record)]
+    # Printed books before audio books, whose blurbs may be about the reading
+    return first_blurb(sorted(editions, key=lambda record: record.page_count is None))
+
+
+def _blurb(record_id: str) -> str | None:
+    body = web.fetch(BLURB_URL.format(record_id))
+    if body is None:
+        return None
+    text, _, source = body.decode("utf-8", "replace").partition("Quelle/Source:")
+    text = re.sub(r"<br\s*/?>|</p>", "\n", text)
+    text = html.unescape(re.sub(r"<[^>]*>", "", text)).replace("\0", "")
+    lines = [" ".join(line.split()) for line in text.split("\n")]
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    if text and "buchhandel.de" in source:
+        text += "\n\nQuelle: buchhandel.de"
+    return text or None

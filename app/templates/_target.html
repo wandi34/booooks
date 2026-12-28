@@ -1,0 +1,5 @@
+{# What the search is for, if it is not for a new book #}
+{% macro target_note(target) %}
+{% if target.replacing %}<p>For <a href="/books/{{ target.replacing.id }}">{{ target.replacing.title }}</a></p>{% endif %}
+{% if target.file %}<p>For the file <a href="/inbox/{{ target.file.id }}">{{ target.file.path }}</a></p>{% endif %}
+{% endmacro %}

@@ -1,5 +1,6 @@
 {% extends "layout.html" %}
 {% from "_cover.html" import match_cover %}
+{% from "_target.html" import target_note %}
 {% from "_details.html" import details %}
 {% from "_read_fields.html" import read_fields %}
 {% block title %}{{ match.title }} · Booooks{% endblock %}
@@ -8,15 +9,22 @@
   <div class="book-cover" aria-hidden="true">{{ match_cover(match, "L") }}</div>
   <div class="book-text">
     {{ details(match) }}
+    {{ target_note(target) if target.file }}
 
     {% if duplicate %}
     <p role="alert">This ISBN is already on your shelf: <a href="/books/{{ duplicate.id }}">{{ duplicate.title }}</a></p>
+    {% if target.file %}
+    <form method="post" action="/inbox/{{ target.file.id }}/link">
+      <input type="hidden" name="book" value="{{ duplicate.id }}">
+      <button>Link the file to this book</button>
+    </form>
+    {% endif %}
     {% else %}
-    <form method="post" data-wait action="/add{% if replacing %}?book={{ replacing.id }}{% endif %}">
+    <form method="post" data-wait action="/add?{{ target.params | urlencode }}">
       <input type="hidden" name="source" value="{{ match.source }}">
       <input type="hidden" name="id" value="{{ match.source_id }}">
-      {% if replacing %}
-      <p>This replaces the details of <a href="/books/{{ replacing.id }}">{{ replacing.title }}</a>. Details missing here are kept.</p>
+      {% if target.replacing %}
+      <p>This replaces the details of <a href="/books/{{ target.replacing.id }}">{{ target.replacing.title }}</a>. Details missing here are kept.</p>
       <button>Use these details</button>
       {% else %}
       <label class="check"><input type="checkbox" name="owned_print"> I own it in print</label>
@@ -26,7 +34,7 @@
     </form>
     {% endif %}
     {% if match.work_id %}
-    <p><a href="/add/editions?work={{ match.work_id }}{% if replacing %}&amp;book={{ replacing.id }}{% endif %}">Choose a different edition</a></p>
+    <p><a href="/add/editions?{{ dict(target.params, work=match.work_id) | urlencode }}">Choose a different edition</a></p>
     {% endif %}
   </div>
 </article>

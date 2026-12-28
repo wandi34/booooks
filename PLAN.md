@@ -84,7 +84,7 @@ If nothing matches, the book can be entered by hand.
 
 **quotes**: id, book_id, text, page (optional), created_at
 
-**ebook_files**: id, book_id (empty while in the inbox), relative_path (unique), format, size, modified_at, sha256, embedded title / author / ISBN, state (`present`, `missing`, `ignored`)
+**ebook_files**: id, book_id (empty while in the inbox), path (relative, unique), size, modified_ns, sha256, embedded title / authors / ISBN, missing, ignored, created_at
 
 A book counts as an owned ebook when a file is linked to it. One book can have several files (EPUB and PDF) and also be owned in print.
 
@@ -171,7 +171,7 @@ Each one ends with something usable.
    *Done when* a book can be added by title, by author and by ISBN, and one source being down does not break the search.
 4. **Reading data** (built): read switch and date, stars, comments, quotes.
    *Done when* all of them can be added, changed and removed.
-5. **Ebooks**: scanner, inbox, linking, download.
+5. **Ebooks** (built): scanner, inbox, linking, download.
    *Done when* new, renamed and removed files each behave as described in section 6.
 6. **Finish**: shelf search, filters and sorting, dark mode, keyboard and screen reader check, optional Google Books, README with backup steps.
 7. **Android app (PWA)**: web app manifest, icons and service worker; offline reading of the shelf, book pages, notes and quotes; scanning a book's barcode with the camera to look up its ISBN.

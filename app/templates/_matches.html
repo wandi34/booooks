@@ -1,9 +1,9 @@
 {% from "_cover.html" import match_cover %}
-{% macro match_list(matches, on_shelf, replacing) %}
+{% macro match_list(matches, on_shelf, target) %}
 <ul class="matches">
   {% for match in matches %}
   <li>
-    <a href="/add/preview?{{ {'source': match.source, 'id': match.source_id} | urlencode }}{% if replacing %}&amp;book={{ replacing.id }}{% endif %}">
+    <a href="/add/preview?{{ dict(target.params, source=match.source, id=match.source_id) | urlencode }}">
       <div class="match-cover" aria-hidden="true">{{ match_cover(match, "M") }}</div>
       <div>
         <h2>{{ match.title }}</h2>

@@ -10,13 +10,28 @@
     {% if cover_failed %}<p class="error" role="alert">The book was saved, but its cover could not be downloaded.</p>{% endif %}
     {{ details(book) }}
 
+    {% if book.files %}
+    <ul class="downloads">
+      {% for file in book.files %}
+      <li>
+        {% if file.missing %}
+        <span>{{ file.format }} is missing: {{ file.path }}</span>
+        {% else %}
+        <a href="/files/{{ file.id }}/download" download>Download {{ file.format }}</a> <span class="hint">{{ file.size | filesizeformat }}</span>
+        {% endif %}
+        <form method="post" action="/files/{{ file.id }}/unlink"><button class="plain" title="{{ file.path }}">Unlink</button></form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
     <div class="actions">
       <a class="button" href="/books/{{ book.id }}/edit">Edit</a>
       <a href="/add?{{ {'book': book.id, 'q': book.isbn13 or ([book.title] + book.authors[:1]) | join(' ')} | urlencode }}">Find details online</a>
       <details>
         <summary>Delete</summary>
         <form method="post" action="/books/{{ book.id }}/delete">
-          <p>Delete this book from your shelf? This cannot be undone.</p>
+          <p>Delete this book from your shelf? This cannot be undone.{% if book.files %} The ebook files are kept and return to the inbox.{% endif %}</p>
           <button class="danger">Delete book</button>
         </form>
       </details>

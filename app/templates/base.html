@@ -6,6 +6,7 @@
   <title>{% block title %}Booooks{% endblock %}</title>
   <link rel="stylesheet" href="/static/app.css?v={{ static_version }}">
   <script src="/static/app.js?v={{ static_version }}" defer></script>
+  {% block head %}{% endblock %}
 </head>
 <body>
   {% block body %}{% endblock %}

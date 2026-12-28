@@ -1,7 +1,20 @@
+import re
 from datetime import date, datetime
+from pathlib import Path, PurePosixPath
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Text, false, func
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    ColumnElement,
+    DateTime,
+    ForeignKey,
+    Text,
+    and_,
+    false,
+    func,
+)
 from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -62,6 +75,15 @@ class Book(Base):
     quotes: Mapped[list["Quote"]] = relationship(
         order_by="Quote.id", cascade="all, delete-orphan", passive_deletes=True
     )
+    # Files outlive their book: the database sets their book_id to NULL.
+    files: Mapped[list["EbookFile"]] = relationship(
+        order_by="EbookFile.path", passive_deletes="all"
+    )
+
+    @property
+    def owned(self) -> str:
+        forms = [("ebook", self.files), ("in print", self.owned_print)]
+        return ", ".join(name for name, present in forms if present).capitalize()
 
 
 class Quote(Base):
@@ -75,3 +97,59 @@ class Quote(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class EbookFile(Base):
+    __tablename__ = "ebook_files"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    book_id: Mapped[int | None] = mapped_column(
+        ForeignKey("books.id", ondelete="SET NULL"), index=True
+    )
+    path: Mapped[str] = mapped_column(Text, unique=True)  # relative to the ebook directory
+    size: Mapped[int] = mapped_column(BigInteger)
+    modified_ns: Mapped[int] = mapped_column(BigInteger)
+    sha256: Mapped[str] = mapped_column(Text, index=True)
+    # What the file says about itself
+    title: Mapped[str | None] = mapped_column(Text)
+    authors: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    isbn13: Mapped[str | None] = mapped_column(Text)
+    missing: Mapped[bool]
+    ignored: Mapped[bool]
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    @hybrid_property
+    def in_inbox(self) -> bool:
+        return self.book_id is None and not self.missing and not self.ignored
+
+    @in_inbox.inplace.expression
+    @classmethod
+    def _in_inbox(cls) -> ColumnElement[bool]:
+        return and_(cls.book_id.is_(None), ~cls.missing, ~cls.ignored)
+
+    @property
+    def stem(self) -> str:
+        return PurePosixPath(self.path).stem
+
+    @property
+    def format(self) -> str:
+        return PurePosixPath(self.path).suffix[1:].upper()
+
+    @property
+    def search_text(self) -> str:
+        """What to search for online to find the book of this file."""
+        if self.isbn13:
+            return self.isbn13
+        if self.title:
+            # Subtitles and additions in brackets rarely match exactly.
+            main = re.split(r"[:(\[]| - ", self.title)[0].strip() or self.title
+            return " ".join([main, *self.authors[:1]])
+        return " ".join(re.findall(r"[^\W_]+", self.stem))
+
+    def location(self, root: Path) -> Path | None:
+        """The file itself, if it is there and really inside the ebook directory."""
+        path = root / self.path
+        inside = path.resolve().is_relative_to(root.resolve())
+        return path if inside and path.is_file() else None

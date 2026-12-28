@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% set title = file.title or file.stem %}
+{% block title %}{{ title }} · Booooks{% endblock %}
+{% block main %}
+<div class="page">
+  <h1>{{ title }}</h1>
+  {% if file.authors %}<p>{{ file.authors | join(", ") }}</p>{% endif %}
+  <p class="hint">{{ file.format }} · {{ file.size | filesizeformat }} · {{ file.path }}{% if file.isbn13 %} · ISBN {{ file.isbn13 }}{% endif %}</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+  <section>
+    <h2>Find the book online</h2>
+    <a class="button" href="/add?{{ {'file': file.id, 'q': file.search_text} | urlencode }}">Find online</a>
+  </section>
+
+  {% if books %}
+  <section>
+    <h2>It is already on my shelf</h2>
+    <form method="post" action="/inbox/{{ file.id }}/link" class="notes">
+      <div class="field">
+        <label for="book">Book</label>
+        <select id="book" name="book" required>
+          <option value="">Choose…</option>
+          {% for book in books %}
+          <option value="{{ book.id }}"{% if suggestion and suggestion.id == book.id %} selected{% endif %}>{{ book.title }}{% if book.authors %} – {{ book.authors | join(", ") }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="actions"><button>Link</button></div>
+    </form>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Use the details in the file</h2>
+    <p>Adds a new book with the title, authors and cover stored in the ebook. You can edit it afterwards.</p>
+    <form method="post" action="/inbox/{{ file.id }}/add"><button>Add to shelf</button></form>
+  </section>
+
+  {% if not file.ignored %}
+  <section>
+    <h2>Not a book for the shelf</h2>
+    <form method="post" action="/inbox/{{ file.id }}/ignore"><button>Ignore this file</button></form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

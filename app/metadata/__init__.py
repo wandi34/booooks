@@ -78,7 +78,7 @@ def merge(matches: list[Match]) -> list[Match]:
     return merged
 
 
-def get(source: str, source_id: str) -> Match | None:
+def get(source: str, source_id: str, language: str) -> Match | None:
     """All details of one match. None if there is no such book."""
     if source == openlibrary.SOURCE:
         load = openlibrary.get
@@ -103,6 +103,13 @@ def get(source: str, source_id: str) -> Match | None:
                 )
         except Exception:
             logger.warning("Looking up a cover failed", exc_info=True)
+
+    # Descriptions in Open Library are mostly English, whatever the edition.
+    if match and (language == "de" or match.language == "German"):
+        try:
+            match.description = dnb.german_description(match) or match.description
+        except Exception:
+            logger.warning("Looking up a German description failed", exc_info=True)
     return match
 
 

@@ -56,6 +56,12 @@ def library_code(browser_code: str) -> str | None:
     return next((library for browser, library, _ in _ROWS if browser == browser_code), None)
 
 
+def name_from_tag(tag: str) -> str | None:
+    """de-DE or ger -> German, None if unknown"""
+    code = re.split(r"[-_]", tag.strip().lower())[0]
+    return _NAMES_BY_BROWSER_CODE.get(code) or _NAMES.get(code)
+
+
 def rank(name: str | None, browser_code: str) -> int:
     """Sort key: the browser's language first, then English, then everything else."""
     if name and name == _NAMES_BY_BROWSER_CODE.get(browser_code):

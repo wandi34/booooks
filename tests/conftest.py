@@ -8,6 +8,7 @@ if not os.environ.get("PGDATABASE", "").endswith("_test"):
     pytest.exit("Set PGDATABASE to a database whose name ends in _test.", returncode=2)
 
 os.environ["COVER_DIR"] = tempfile.mkdtemp(prefix="booooks-covers-")
+os.environ["EBOOK_ROOT"] = tempfile.mkdtemp(prefix="booooks-ebooks-")
 
 import httpx
 from alembic import command
@@ -18,7 +19,7 @@ from sqlalchemy import delete
 from app import covers, main
 from app.db import SessionLocal
 from app.metadata import web
-from app.models import Book, User
+from app.models import Book, EbookFile, User
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -56,6 +57,7 @@ def online(monkeypatch):
 def db():
     with SessionLocal() as session:
         session.execute(delete(User))
+        session.execute(delete(EbookFile))
         session.execute(delete(Book))
         session.commit()
         yield session
