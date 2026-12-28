@@ -12,14 +12,14 @@ from sqlalchemy.orm import Session
 from app import auth
 from app.db import get_db
 from app.ebooks import scanner
-from app.routes import add, books, inbox, reading
+from app.routes import add, books, inbox, offline, reading
 from app.templating import templates
 
 BASE_DIR = Path(__file__).parent
 SESSION_COOKIE = "booooks_session"
 COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "false").strip().lower() == "true"
 # Every other route needs a login, including ones added later.
-PUBLIC_PATHS = {"/login", "/healthz"}
+PUBLIC_PATHS = {"/login", "/healthz", "/sw.js"}
 
 Db = Annotated[Session, Depends(get_db)]
 
@@ -56,6 +56,7 @@ app.include_router(books.router)
 app.include_router(add.router)
 app.include_router(reading.router)
 app.include_router(inbox.router)
+app.include_router(offline.router)
 throttle = auth.LoginThrottle()
 
 

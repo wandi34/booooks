@@ -11,6 +11,11 @@ window.addEventListener("beforeunload", (event) => {
 });
 
 document.addEventListener("submit", (event) => {
+  if (!navigator.onLine && event.target.method === "post") {
+    event.preventDefault();
+    alert("You are offline. Nothing was saved.");
+    return;
+  }
   unsaved.delete(event.target);
   if (unsaved.size && !confirm("You have unsaved changes elsewhere on this page. Continue without saving them?")) {
     event.preventDefault();
@@ -51,3 +56,20 @@ document.addEventListener("change", (event) => {
   const pad = (number) => String(number).padStart(2, "0");
   date.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 });
+
+const offlineNote = document.querySelector(".offline-note");
+function showConnection() {
+  if (offlineNote) offlineNote.hidden = navigator.onLine;
+}
+window.addEventListener("online", showConnection);
+window.addEventListener("offline", showConnection);
+showConnection();
+
+// Keep a copy for reading offline, and refresh it after changes and on the shelf.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js");
+  const changed = location.search.includes("saved=") || location.hash === "#quotes";
+  if (location.pathname === "/" || changed) {
+    navigator.serviceWorker.ready.then((worker) => worker.active.postMessage("sync"));
+  }
+}

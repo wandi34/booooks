@@ -88,6 +88,14 @@ main:focus { outline: none; }
 .empty { padding: 25vh 1rem 2rem; text-align: center; }
 .empty p { color: var(--muted); }
 
+.offline-note { margin: 0; padding: 0.5rem 1rem; background: var(--shade); text-align: center; }
+
+#scan { justify-self: start; padding-left: 0; }
+#scanner { width: min(30rem, 100vw - 2rem); padding: 1rem; border: 0; border-radius: 0.375rem; background: var(--bg); color: var(--text); }
+#scanner::backdrop { background: rgb(0 0 0 / 0.6); }
+#scanner video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; }
+[hidden] { display: none !important; }
+
 /* Categories: a strip on small screens, a column on the left on large ones */
 .categories {
   position: relative;

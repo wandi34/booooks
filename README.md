@@ -2,7 +2,7 @@
 
 A minimalist digital bookshelf. The full plan is in [PLAN.md](PLAN.md).
 
-**Current state:** find books online or enter them by hand, link your ebooks, keep read dates, ratings, comments and quotes, and search, filter and sort your shelf (milestone 6). The Android app comes next.
+Find books online or enter them by hand, link your ebooks, and keep a reading status, dates, ratings, comments and quotes. Works on phones and desktops, and can be installed as an app on Android.
 
 ## Start
 
@@ -59,7 +59,7 @@ Good to know:
 - Usernames are not case-sensitive. Passwords are.
 - All users share the same shelf.
 - You stay logged in for 30 days.
-- After 10 failed logins from one address, further attempts are blocked for up to 5 minutes. Restarting the app (`podman compose restart app`) lifts the block. With rootless Podman or behind a reverse proxy, all visitors count as one address.
+- After 10 failed logins from one address, further attempts are blocked for up to 5 minutes. Restarting the app (`podman compose restart app`) lifts the block. With rootless Podman, all visitors count as one address, unless you use the Traefik setup below.
 
 ## Finding books online
 
@@ -97,7 +97,43 @@ Good to know:
 
 By default the app is only reachable on the machine it runs on. To open it from your phone, set `APP_BIND=0.0.0.0` in `.env`, run `podman compose down` and `podman compose up -d`, and open `http://<address-of-the-machine>:8000`.
 
-This uses plain HTTP, so only do it in a network you trust. For access from the internet, keep `APP_BIND=127.0.0.1`, put a reverse proxy with HTTPS in front, and set `COOKIE_SECURE=true`.
+This uses plain HTTP, so only do it in a network you trust. For access from the internet, use your own domain with HTTPS:
+
+## Your own domain with Traefik
+
+This expects a running Traefik on the same machine that reads container labels, with a container network it shares with its apps and a certificate resolver.
+
+1. Point your domain to the machine and set in `.env`:
+
+   ```sh
+   APP_DOMAIN=books.example.com
+   TRAEFIK_NETWORK=traefik            # the network Traefik is in
+   TRAEFIK_ENTRYPOINT=websecure       # its HTTPS entry point
+   TRAEFIK_CERTRESOLVER=letsencrypt   # its certificate resolver
+   ```
+
+   Leave `APP_BIND` at `127.0.0.1`, so that the app can only be reached through Traefik.
+
+2. Start with both files:
+
+   ```sh
+   podman compose down
+   podman compose -f compose.yaml -f compose.traefik.yaml up -d
+   ```
+
+   Use this `up` command from now on, also after updates. All other commands stay the same.
+
+Login then only works over HTTPS. The app is open to the internet, so choose a long password.
+
+If Traefik runs on another machine, it cannot see the labels. Then set `APP_BIND` to an address Traefik can reach and `COOKIE_SECURE=true`, use `compose.yaml` alone, and add the route to the configuration of Traefik.
+
+## Android app
+
+The app has to be reachable over HTTPS. Open it in Chrome on your phone, log in, and choose **Install app** or **Add to Home screen** in the menu.
+
+- **Offline:** the shelf, all books and your notes are stored on the phone and refreshed whenever you open the shelf. Searching, saving and downloading ebooks need a connection.
+- **Barcode:** **Add book** offers **Scan barcode** for the ISBN on the back of a book. It needs a browser that can read barcodes, such as Chrome on Android; elsewhere the button does not appear.
+- Logging out removes the stored books from the phone.
 
 ## Everyday commands
 

@@ -12,7 +12,15 @@
     <label for="q">Title, author or ISBN</label>
     <input id="q" name="q" type="search" value="{{ q }}" maxlength="200" required{% if not q %} autofocus{% endif %}>
     <button>Search</button>
+    {# Shown by static/scan.js if the browser can read barcodes #}
+    <button type="button" class="plain" id="scan" hidden>Scan barcode</button>
   </form>
+  <dialog id="scanner" aria-label="Scan barcode">
+    <video muted playsinline></video>
+    <p role="status">Point the camera at the barcode on the back of the book.</p>
+    <button type="button">Cancel</button>
+  </dialog>
+  <script src="/static/scan.js?v={{ static_version }}" defer></script>
 
   {% if result %}
   {% if result.failed %}<p class="error" role="alert">No answer from: {{ result.failed | join(", ") }}. Some books may be missing.</p>{% endif %}

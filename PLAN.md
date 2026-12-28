@@ -174,9 +174,9 @@ Each one ends with something usable.
 5. **Ebooks** (built): scanner, inbox, linking, download.
    *Done when* new, renamed and removed files each behave as described in section 6.
 6. **Finish** (built): shelf search, filters and sorting, dark mode, keyboard and accessibility check, README with backup steps. Google Books was left out, as it needs an API key and the other sources are enough.
-7. **Android app (PWA)**: web app manifest, icons and service worker; offline reading of the shelf, book pages, notes and quotes; scanning a book's barcode with the camera to look up its ISBN.
+7. **Android app (PWA)** (built, not yet tried on a phone): web app manifest, icons and service worker; offline reading of the shelf, book pages, notes and quotes; scanning a book's barcode with the camera to look up its ISBN.
    *Done when* the app can be installed on an Android phone, opens without a connection, and a scanned book leads to its search result.
-   *Needs* HTTPS, e.g. through Tailscale or a reverse proxy with your own domain. Editing while offline is not included.
+   *Needs* HTTPS, provided by Traefik with your own domain (`compose.traefik.yaml`). Editing while offline is not included.
 
 **Tests**: pytest for ISBN handling, result merging, EPUB parsing and the scanner. Metadata sources are tested against saved responses, so tests need no network.
 

@@ -1,0 +1,27 @@
+# Addition to compose.yaml for running behind Traefik. Start with:
+# podman compose -f compose.yaml -f compose.traefik.yaml up -d
+
+services:
+  app:
+    environment:
+      COOKIE_SECURE: "true"
+      # Trust the client address from Traefik, so that the login limit counts per visitor.
+      # Safe because the app can only be reached through Traefik and from this machine.
+      FORWARDED_ALLOW_IPS: "*"
+    networks:
+      - default
+      - traefik
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "${TRAEFIK_NETWORK:-traefik}"
+      traefik.http.routers.booooks.rule: "Host(`${APP_DOMAIN:?Set APP_DOMAIN in .env}`)"
+      traefik.http.routers.booooks.entrypoints: "${TRAEFIK_ENTRYPOINT:-websecure}"
+      traefik.http.routers.booooks.tls: "true"
+      traefik.http.routers.booooks.tls.certresolver: "${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      traefik.http.services.booooks.loadbalancer.server.port: "8000"
+
+networks:
+  default:
+  traefik:
+    external: true
+    name: "${TRAEFIK_NETWORK:-traefik}"

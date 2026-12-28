@@ -1,4 +1,4 @@
-import time
+import hashlib
 from pathlib import Path
 
 from fastapi import Request
@@ -8,6 +8,21 @@ from sqlalchemy import func, select
 from app.db import SessionLocal
 from app.models import STATUSES, EbookFile
 from app.shelf import CATEGORIES
+
+APP_DIR = Path(__file__).parent
+STATIC_DIR = APP_DIR / "static"
+
+
+def _content_version() -> str:
+    """Changes with every release, so browsers load the current files after an update."""
+    digest = hashlib.sha256()
+    for directory in (STATIC_DIR, APP_DIR / "templates"):
+        for path in sorted(directory.iterdir()):
+            digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+STATIC_VERSION = _content_version()
 
 
 def inbox_count(request: Request) -> dict[str, int]:
@@ -20,9 +35,8 @@ def inbox_count(request: Request) -> dict[str, int]:
 
 
 templates = Jinja2Templates(
-    directory=Path(__file__).parent / "templates", context_processors=[inbox_count]
+    directory=APP_DIR / "templates", context_processors=[inbox_count]
 )
 templates.env.globals["statuses"] = STATUSES
 templates.env.globals["categories"] = {key: label for key, (label, _) in CATEGORIES.items()}
-# Changes with every start, so browsers load the current CSS and JavaScript after an update.
-templates.env.globals["static_version"] = int(time.time())
+templates.env.globals["static_version"] = STATIC_VERSION

@@ -9,6 +9,7 @@
     <form method="post" action="/logout"><button class="plain">Log out</button></form>
   </nav>
 </header>
+<p class="offline-note" role="status" hidden>You are offline. You can read, but not save anything.</p>
 <div class="frame">
   {# On small screens only next to the shelf itself #}
   <nav class="categories{% if not category %} wide-only{% endif %}" aria-label="Categories">
