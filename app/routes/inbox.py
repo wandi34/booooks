@@ -117,7 +117,7 @@ def show_file(request: Request, db: Db, file: CurrentFile) -> Response:
 def link_file(db: Db, file: CurrentFile, form: FormData) -> Response:
     book_id = form.get("book", "")
     book = get_book(int(book_id) if book_id.isdecimal() else 0, db)
-    file.book_id, file.ignored = book.id, False
+    file.link(book)
     db.commit()
     return linked(book)
 
@@ -149,7 +149,7 @@ def add_from_file(request: Request, db: Db, file: CurrentFile) -> Response:
         return file_page(request, db, file, "A book with this ISBN is already on your shelf.", 409)
     image = metadata.read_cover(path)
     book.cover_path = covers.store(image) if image else None
-    file.book_id, file.ignored = book.id, False
+    file.link(book)
     db.commit()
     return linked(book)
 

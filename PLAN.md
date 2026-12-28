@@ -115,7 +115,8 @@ How it works:
 - Mounted **read-only** at `/ebooks`; the app never changes, moves or deletes your files.
 - Scanned recursively at startup, on a configurable interval and with "Scan now".
 - Formats: EPUB (embedded metadata and cover), PDF (embedded metadata, often poor), MOBI / AZW3 (file name only).
-- New files go to the inbox. An embedded ISBN or title and author is used to prepare suggestions, but you confirm the match.
+- New files with an ISBN are added automatically if the online match has the same ISBN and a fitting title. This is tried once per file, so undoing it is respected.
+- All other files go to the inbox. An embedded ISBN or title and author is used to prepare suggestions, but you confirm the match.
 - Renamed or moved files are recognised by their hash and stay linked.
 - Vanished files are marked as missing; the book, rating and notes stay. If the whole directory is unavailable or unexpectedly empty, the scan stops without changing anything.
 - Downloads are served by file id, never by a path from the browser. Broken or oversized EPUBs are skipped with a logged reason.

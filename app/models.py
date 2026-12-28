@@ -10,6 +10,7 @@ from sqlalchemy import (
     ForeignKey,
     Text,
     and_,
+    false,
     func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -122,6 +123,8 @@ class EbookFile(Base):
     isbn13: Mapped[str | None] = mapped_column(Text)
     missing: Mapped[bool]
     ignored: Mapped[bool]
+    # Files are added automatically only once, so that the reader can undo it.
+    auto_checked: Mapped[bool] = mapped_column(default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -153,6 +156,10 @@ class EbookFile(Base):
             main = re.split(r"[:(\[]| - ", self.title)[0].strip() or self.title
             return " ".join([main, *self.authors[:1]])
         return " ".join(re.findall(r"[^\W_]+", self.stem))
+
+    def link(self, book: Book) -> None:
+        self.ignored, self.auto_checked = False, True
+        book.files.append(self)
 
     def location(self, root: Path) -> Path | None:
         """The file itself, if it is there and really inside the ebook directory."""

@@ -2,6 +2,7 @@
 
 import html
 import logging
+import os
 import posixpath
 import re
 import zipfile
@@ -16,6 +17,8 @@ from app.isbn import to_isbn13
 from app.metadata import languages
 
 logger = logging.getLogger(__name__)
+
+ROOT = Path(os.environ.get("EBOOK_ROOT", "/ebooks"))
 
 FORMATS = {
     ".epub": "application/epub+zip",

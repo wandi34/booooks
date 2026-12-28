@@ -12,12 +12,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
-from app.ebooks import metadata
+from app.ebooks import auto_add, metadata
 from app.models import EbookFile
 
 logger = logging.getLogger(__name__)
 
-ROOT = Path(os.environ.get("EBOOK_ROOT", "/ebooks"))
+ROOT = metadata.ROOT
 INTERVAL_MINUTES = float(os.environ.get("SCAN_INTERVAL_MINUTES") or 60)
 
 
@@ -29,6 +29,8 @@ class Status:
     finished_at: datetime | None = None
     error: str | None = None
     unreadable: int = 0
+    looking_up: bool = False  # after the scan, new files are looked up online
+    added: int = 0
 
 
 status = Status()
@@ -57,16 +59,26 @@ def _run() -> None:
 def scan() -> None:
     with _lock:
         status.running, status.done, status.total = True, 0, 0
-        status.unreadable, status.error = 0, None
+        status.unreadable, status.error, status.added = 0, None, 0
         try:
             with SessionLocal(expire_on_commit=False) as db:
                 status.error = _scan(db)
+                if not status.error:
+                    _add_books(db)
         except Exception:
             logger.exception("The scan failed")
             status.error = "The scan failed. The log of the app says why."
         finally:
             status.finished_at = datetime.now(UTC)
-            status.running = False
+            status.running = status.looking_up = False
+
+
+def _add_books(db: Session) -> None:
+    waiting = auto_add.waiting(db)
+    status.looking_up, status.done, status.total = True, 0, len(waiting)
+    for added in auto_add.run(db, waiting):
+        status.done += 1
+        status.added += added
 
 
 def _find_files() -> tuple[dict[str, os.stat_result], bool]:
@@ -128,6 +140,8 @@ def _scan(db: Session) -> str | None:
             file.path = path
             file.size, file.modified_ns = found[path].st_size, found[path].st_mtime_ns
             file.sha256 = digest
+            if file.book_id is None and file.isbn13 != info.isbn13:
+                file.auto_checked = False
             file.title, file.authors, file.isbn13 = info.title, info.authors, info.isbn13
             file.missing = False
             db.add(file)

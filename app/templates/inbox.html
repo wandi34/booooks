@@ -7,10 +7,11 @@
   {% if linked %}<p role="status">Saved with <a href="/books/{{ linked.id }}">{{ linked.title }}</a>.</p>{% endif %}
 
   {% if status.running %}
-  <p role="status">Looking for ebooks…{% if status.total %} {{ status.done }} of {{ status.total }} new files{% endif %}</p>
+  <p role="status">{{ "Looking up new ebooks online…" if status.looking_up else "Looking for ebooks…" }}{% if status.total %} {{ status.done }} of {{ status.total }}{% endif %}</p>
   {% else %}
   {% if status.error %}<p class="error" role="alert">{{ status.error }}</p>{% endif %}
   {% if status.unreadable %}<p class="error" role="alert">{{ status.unreadable }} {{ "file" if status.unreadable == 1 else "files" }} could not be read. The files must be readable for all users.</p>{% endif %}
+  {% if status.added %}<p role="status">{{ status.added }} {{ "ebook was" if status.added == 1 else "ebooks were" }} added automatically. <a href="/?show=ebook">Show ebooks</a></p>{% endif %}
   <form method="post" action="/inbox/scan"><button>Scan now</button></form>
   {% endif %}
 

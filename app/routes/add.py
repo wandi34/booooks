@@ -9,9 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app import covers, metadata, reading_form
-from app.ebooks import metadata as file_metadata
-from app.ebooks import scanner
+from app import covers, library, metadata, reading_form
 from app.metadata import languages
 from app.metadata.match import Match, SourceError
 from app.models import Book, EbookFile
@@ -20,21 +18,6 @@ from app.routes.inbox import get_file, linked
 from app.templating import templates
 
 router = APIRouter()
-
-MATCH_FIELDS = (
-    "source",
-    "source_id",
-    "title",
-    "subtitle",
-    "authors",
-    "isbn13",
-    "published_year",
-    "first_published_year",
-    "publisher",
-    "language",
-    "page_count",
-    "description",
-)
 
 
 @dataclass
@@ -143,23 +126,13 @@ def save_match(request: Request, db: Db, target: CurrentTarget, form: FormData) 
         except ValueError:
             return preview_page(request, db, match, target, status_code=422)
         book.status, book.read_on = reading["status"], reading["read_on"]
-    for name in MATCH_FIELDS:
-        # What the source does not know stays as it is.
-        if value := getattr(match, name):
-            setattr(book, name, value)
-
-    cover_url = match.cover_url("L")
-    new_cover = covers.download(cover_url) if cover_url else None
-    if target.file and not new_cover:
-        path = target.file.location(scanner.ROOT)
-        image = file_metadata.read_cover(path) if path else None
-        new_cover = covers.store(image) if image else None
+    library.apply_match(book, match)
+    new_cover = library.fetch_cover(match, target.file)
     old_cover = book.cover_path
     if new_cover:
         book.cover_path = new_cover
     if target.file:
-        target.file.ignored = False
-        book.files.append(target.file)
+        target.file.link(book)
     db.add(book)
     try:
         db.commit()
@@ -174,5 +147,5 @@ def save_match(request: Request, db: Db, target: CurrentTarget, form: FormData) 
         covers.delete(old_cover)
     if target.file:
         return linked(book)
-    notice = "?cover=failed" if cover_url and not new_cover else ""
+    notice = "?cover=failed" if match.cover_id and not new_cover else ""
     return RedirectResponse(f"/books/{book.id}{notice}", status_code=303)

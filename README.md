@@ -77,7 +77,9 @@ Set `EBOOK_DIR` in `.env` to the absolute path of your ebooks, then run `podman 
 
 The app looks for EPUB, PDF, MOBI, AZW and AZW3 files, including in subdirectories: at start, every hour (`SCAN_INTERVAL_MINUTES`) and when you press **Scan now** in the **Inbox**. It never changes your files.
 
-New files wait in the inbox until you decide which book they belong to:
+If a new file contains an ISBN and the book found online has the same title, it is added to your shelf automatically. For this, the ISBN is sent to Open Library and the Deutsche Nationalbibliothek. If you unlink the file or delete the book afterwards, it is not added automatically again.
+
+All other files wait in the inbox until you decide which book they belong to:
 
 - **Find online** searches for the book and links the file to the match you choose.
 - **Link to …** appears if a book on your shelf seems to fit.

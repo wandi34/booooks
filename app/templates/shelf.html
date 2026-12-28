@@ -3,6 +3,9 @@
 {% block title %}{{ categories[category] }} · Booooks{% endblock %}
 {% block main %}
 <h1 class="visually-hidden">{{ categories[category] }}</h1>
+{% if category == "ebook" and inbox_count %}
+<p class="notice"><a href="/inbox">{{ inbox_count }} new {{ "ebook is" if inbox_count == 1 else "ebooks are" }} waiting in the inbox</a></p>
+{% endif %}
 {% if total %}
 <search class="shelf-tools">
   <form class="search" action="/">
