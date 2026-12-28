@@ -1,53 +1,32 @@
 {% extends "layout.html" %}
-{% from "_cover.html" import cover %}
+{% from "_books.html" import book_grid %}
+{% block title %}{{ categories[category] }} · Booooks{% endblock %}
 {% block main %}
-<h1 class="visually-hidden">Shelf</h1>
+<h1 class="visually-hidden">{{ categories[category] }}</h1>
 {% if total %}
 <search class="shelf-tools">
   <form class="search" action="/">
-    <label class="visually-hidden" for="q">Search your shelf</label>
+    <label class="visually-hidden" for="q">Search {{ categories[category] }}</label>
     <input id="q" name="q" type="search" value="{{ q }}" maxlength="200" placeholder="Title, author or ISBN">
-    {% if show != "all" %}<input type="hidden" name="show" value="{{ show }}">{% endif %}
+    {% if category != "all" %}<input type="hidden" name="show" value="{{ category }}">{% endif %}
     {% if sort != "added" %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
     <button>Search</button>
   </form>
-  <nav class="choices" aria-label="Show">
-    <span class="hint" aria-hidden="true">Show</span>
-    {% for name, label in filters.items() %}
-    <a href="{{ link(show=name) }}"{% if name == show %} aria-current="true"{% endif %}>{{ label }}</a>
-    {% endfor %}
-  </nav>
   <nav class="choices" aria-label="Sort by">
     <span class="hint" aria-hidden="true">Sort</span>
     {% for name, label in sorts.items() %}
     <a href="{{ link(sort=name) }}"{% if name == sort %} aria-current="true"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>
-  {% if q or show != "all" %}
+  {% if q %}
   <p role="status">{{ books | length }} of {{ total }} books. <a href="{{ link(q='', show='all') }}">Show all</a></p>
+  {% elif not books %}
+  <p>No books here yet.{% if category in statuses %} Choose the status “{{ statuses[category] }}” on the page of a book.{% endif %}</p>
   {% endif %}
 </search>
 {% endif %}
 {% if books %}
-<ul class="shelf">
-  {% for book in books %}
-  <li>
-    <a href="/books/{{ book.id }}">
-      {{ cover(book, "h2") }}
-      {% if book.cover_path %}
-      <h2 class="caption">{{ book.title }}</h2>
-      <p class="caption hint">{{ book.authors | join(", ") }}</p>
-      {% endif %}
-      {% if book.rating or book.is_read %}
-      <p class="caption hint">
-        {%- if book.rating %}<span role="img" aria-label="{{ book.rating }} of 5 stars">{{ "★" * book.rating }}</span>{% endif %}
-        {%- if book.is_read %} <span>✓ Read</span>{% endif -%}
-      </p>
-      {% endif %}
-    </a>
-  </li>
-  {% endfor %}
-</ul>
+{{ book_grid(books) }}
 {% elif not total %}
 <div class="empty">
   <p>Your shelf is empty.</p>

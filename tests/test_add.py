@@ -144,12 +144,12 @@ def test_preview_and_save(logged_in, db, sources):
 
 
 def test_save_as_read(logged_in, db, sources):
-    form = {**LEFT_HAND, "is_read": "on", "read_on": "not a date"}
+    form = {**LEFT_HAND, "status": "read", "read_on": "not a date"}
     assert logged_in.post("/add", data=form).status_code == 422
     assert db.scalar(select(Book)) is None
     logged_in.post("/add", data={**form, "read_on": "2026-05-01"})
     book = db.scalar(select(Book))
-    assert book.is_read and book.read_on.isoformat() == "2026-05-01"
+    assert book.status == "read" and book.read_on.isoformat() == "2026-05-01"
 
 
 @pytest.mark.parametrize("cover", [404, 500, b"<html>not an image"])

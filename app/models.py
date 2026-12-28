@@ -10,7 +10,6 @@ from sqlalchemy import (
     ForeignKey,
     Text,
     and_,
-    false,
     func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -40,11 +39,18 @@ class LoginSession(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+# Reading status; None if the reader has not chosen one
+STATUSES = {"want": "Want to read", "reading": "Reading", "read": "Read"}
+
+
 class Book(Base):
     __tablename__ = "books"
     __table_args__ = (
         CheckConstraint("rating BETWEEN 1 AND 5", name="books_rating_check"),
-        CheckConstraint("is_read OR read_on IS NULL", name="books_read_on_check"),
+        CheckConstraint("status IN ('want', 'reading', 'read')", name="books_status_check"),
+        CheckConstraint(
+            "read_on IS NULL OR coalesce(status, '') = 'read'", name="books_read_on_check"
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -62,7 +68,7 @@ class Book(Base):
     source: Mapped[str | None] = mapped_column(Text)
     source_id: Mapped[str | None] = mapped_column(Text)
     cover_path: Mapped[str | None] = mapped_column(Text)
-    is_read: Mapped[bool] = mapped_column(default=False, server_default=false())
+    status: Mapped[str | None] = mapped_column(Text)  # a key of STATUSES
     read_on: Mapped[date | None]
     rating: Mapped[int | None]
     comments: Mapped[str | None] = mapped_column(Text)

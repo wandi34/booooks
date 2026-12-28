@@ -20,7 +20,8 @@
     ("Language", book.language),
     ("ISBN", book.isbn13),
     ("Owned", book.owned),
-    ("Read", (book.read_on.strftime("%-d %B %Y") if book.read_on else "Yes, date unknown") if book.is_read else None),
+    ("Status", statuses[book.status] if book.status),
+    ("Read on", book.read_on.strftime("%-d %B %Y") if book.read_on),
   ] if value %}
   <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
   {% endfor %}

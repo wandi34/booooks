@@ -139,10 +139,10 @@ def save_match(request: Request, db: Db, target: CurrentTarget, form: FormData) 
     if book is None:
         book = Book(authors=[], owned_print="owned_print" in form)
         try:
-            read = reading_form.parse_read(form)
+            reading = reading_form.parse_status(form)
         except ValueError:
             return preview_page(request, db, match, target, status_code=422)
-        book.is_read, book.read_on = read["is_read"], read["read_on"]
+        book.status, book.read_on = reading["status"], reading["read_on"]
     for name in MATCH_FIELDS:
         # What the source does not know stays as it is.
         if value := getattr(match, name):

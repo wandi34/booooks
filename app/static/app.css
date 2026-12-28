@@ -88,6 +88,33 @@ main:focus { outline: none; }
 .empty { padding: 25vh 1rem 2rem; text-align: center; }
 .empty p { color: var(--muted); }
 
+/* Categories: a strip on small screens, a column on the left on large ones */
+.categories {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  padding: 0 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.categories a { padding: 0.625rem 0; color: var(--muted); text-decoration: none; }
+.categories a:hover { text-decoration: underline; }
+.categories a[aria-current] { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px currentColor; }
+
+@media (max-width: 55.99rem) {
+  .wide-only { display: none; }
+}
+@media (min-width: 56rem) {
+  .frame { display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
+  .categories { flex-direction: column; gap: 0; align-self: start; position: sticky; top: 0; padding-top: 0.5rem; }
+  .categories a[aria-current] { box-shadow: inset 2px 0 currentColor; }
+  .categories a { padding-left: 0.75rem; }
+}
+
+.author { margin-top: 1.5rem; }
+.author h2 { max-width: 75rem; margin: 0 auto; padding: 0 1rem; }
+
 /* Shelf */
 .shelf {
   display: grid;
@@ -155,7 +182,7 @@ main:focus { outline: none; }
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-h2.caption, .cover + .caption { margin-top: 0.5rem; }
+.caption-title, .cover + .caption { margin-top: 0.5rem; }
 
 .page > h1 + form { margin-top: 1rem; }
 .files, .downloads { margin: 1rem 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
@@ -215,9 +242,11 @@ section h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
 .notes textarea { field-sizing: content; min-height: 6rem; }
 .saved { margin: 0; padding: 0.625rem 0; color: var(--muted); }
 
-.read + button { margin-top: 1rem; }
-.read { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; }
-.read:has([name="is_read"]:not(:checked)) .read-date { display: none; }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin: 0; padding: 0; border: 0; }
+.status legend { padding: 0; }
+.status + button { margin-top: 1rem; }
+.status:not(:has([value="read"]:checked)) .read-date { display: none; }
+.read-date { flex-basis: 100%; }
 .read-date input { width: auto; }
 
 .rating { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; border: 0; }

@@ -38,9 +38,13 @@ window.addEventListener("pageshow", () => {
   }
 });
 
-// Switching on "I have read it" suggests today, in the reader's time zone.
+// On small screens the categories scroll sideways: bring the current one into view.
+const current = document.querySelector(".categories [aria-current]");
+if (current) current.parentElement.scrollLeft = current.offsetLeft - 48;
+
+// Choosing "Read" suggests today, in the reader's time zone.
 document.addEventListener("change", (event) => {
-  if (event.target.name !== "is_read" || !event.target.checked) return;
+  if (event.target.name !== "status" || event.target.value !== "read") return;
   const date = event.target.form.elements.read_on;
   if (date.value) return;
   const now = new Date();

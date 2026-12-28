@@ -37,7 +37,8 @@ A minimalist, responsive digital bookshelf for one person. It shows the ebooks y
 **Shelf (`/`)**
 - Cover grid: 2 columns on a phone, more as the width grows
 - Under each cover: title, author, stars and a small "read" mark
-- Text search; filters for all / read / unread / ebook / print; sort by date added, date read, title, author or rating
+- Categories on the left (a strip on phones): all books, reading, want to read, read, ebooks, in print, and authors with their books
+- Text search; sort by date added, date read, title, author or rating
 - Books without a cover get a plain tile with title and author
 
 **Add a book (`/add`)**
@@ -76,8 +77,8 @@ If nothing matches, the book can be entered by hand.
 | cover_path | local copy of the cover |
 | source, source_id | e.g. `openlibrary`, `OL7525849M` |
 | owned_print | boolean |
-| is_read | boolean |
-| read_on | date, may be empty; only allowed when `is_read` is true |
+| status | `want`, `reading`, `read` or empty |
+| read_on | date, may be empty; only allowed when the status is `read` |
 | rating | 1 to 5, may be empty; enforced by the database |
 | comments | text |
 | created_at, updated_at | |

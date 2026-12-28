@@ -1,8 +1,11 @@
-{# "Read" switch with date. static/app.js fills in today's date when it is switched on. #}
+{# Reading status with date. static/app.js fills in today's date when "Read" is chosen. #}
 {% macro read_fields(form) %}
-<div class="read">
-  <label class="check"><input type="checkbox" name="is_read"{% if form.is_read %} checked{% endif %}> I have read it</label>
-  <label class="read-date">on <input type="date" name="read_on" value="{{ form.read_on }}" min="1900-01-01" max="2999-12-31">
+<fieldset class="status">
+  <legend>Status</legend>
+  {% for value, label in [("", "No status")] + (statuses.items() | list) %}
+  <label class="check"><input type="radio" name="status" value="{{ value }}"{% if (form.status or "") == value %} checked{% endif %}> {{ label }}</label>
+  {% endfor %}
+  <label class="read-date">Read on <input type="date" name="read_on" value="{{ form.read_on }}" min="1900-01-01" max="2999-12-31">
     <span class="hint">empty if unknown</span></label>
-</div>
+</fieldset>
 {% endmacro %}

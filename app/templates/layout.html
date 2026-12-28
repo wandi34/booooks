@@ -9,5 +9,14 @@
     <form method="post" action="/logout"><button class="plain">Log out</button></form>
   </nav>
 </header>
-<main id="main" tabindex="-1">{% block main %}{% endblock %}</main>
+<div class="frame">
+  {# On small screens only next to the shelf itself #}
+  <nav class="categories{% if not category %} wide-only{% endif %}" aria-label="Categories">
+    {% for key, label in categories.items() %}
+    <a href="{% if link %}{{ link(show=key, q='') }}{% elif key == 'all' %}/{% else %}/?show={{ key }}{% endif %}"{% if key == category %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+    <a href="/authors"{% if category == "authors" %} aria-current="page"{% endif %}>Authors</a>
+  </nav>
+  <main id="main" tabindex="-1">{% block main %}{% endblock %}</main>
+</div>
 {% endblock %}

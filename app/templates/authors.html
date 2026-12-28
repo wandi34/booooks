@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% from "_books.html" import book_grid %}
+{% block title %}Authors · Booooks{% endblock %}
+{% block main %}
+<h1 class="visually-hidden">Authors</h1>
+{% for name, books in authors %}
+<section class="author">
+  <h2>{{ name or "Unknown author" }} <span class="hint">{{ books | length }}</span></h2>
+  {{ book_grid(books, "h3") }}
+</section>
+{% else %}
+<p class="empty">No authors yet.</p>
+{% endfor %}
+{% endblock %}

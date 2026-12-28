@@ -89,7 +89,7 @@ def show_shelf(
     request: Request, db: Db, q: str = "", show: str = "all", sort: str = "added"
 ) -> Response:
     q = q.strip()[:200]
-    show = show if show in shelf.FILTERS else "all"
+    show = show if show in shelf.CATEGORIES else "all"
     sort = sort if sort in shelf.SORTS else "added"
     newest_first = select(Book).order_by(Book.created_at.desc(), Book.id.desc())
     books = db.scalars(newest_first.options(selectinload(Book.files))).all()
@@ -105,13 +105,18 @@ def show_shelf(
         "books": shelf.arrange(books, q, show, sort),
         "total": len(books),
         "q": q,
-        "show": show,
+        "category": show,
         "sort": sort,
-        "filters": {name: label for name, (label, _) in shelf.FILTERS.items()},
         "sorts": {name: label for name, (label, _) in shelf.SORTS.items()},
         "link": link,
     }
     return templates.TemplateResponse(request, "shelf.html", context)
+
+
+@router.get("/authors")
+def show_authors(request: Request, db: Db) -> Response:
+    context = {"authors": shelf.by_author(db.scalars(select(Book))), "category": "authors"}
+    return templates.TemplateResponse(request, "authors.html", context)
 
 
 @router.get("/books/new")

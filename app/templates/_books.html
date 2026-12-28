@@ -1,0 +1,22 @@
+{% from "_cover.html" import cover %}
+{% macro book_grid(books, tag="h2") %}
+<ul class="shelf">
+  {% for book in books %}
+  <li>
+    <a href="/books/{{ book.id }}">
+      {{ cover(book, tag) }}
+      {% if book.cover_path %}
+      <{{ tag }} class="caption caption-title">{{ book.title }}</{{ tag }}>
+      <p class="caption hint">{{ book.authors | join(", ") }}</p>
+      {% endif %}
+      {% if book.rating or book.status %}
+      <p class="caption hint">
+        {%- if book.rating %}<span role="img" aria-label="{{ book.rating }} of 5 stars">{{ "★" * book.rating }}</span>{% endif %}
+        {%- if book.status %} <span>{{ "✓ " if book.status == "read" }}{{ statuses[book.status] }}</span>{% endif -%}
+      </p>
+      {% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

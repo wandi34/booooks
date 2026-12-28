@@ -5,17 +5,18 @@ import pytest
 from sqlalchemy import select
 
 from app.models import Book, EbookFile
+from app.shelf import by_author
 
 
 @pytest.fixture
 def titles(logged_in, db):
     """Fills the shelf; returns a function that lists the titles shown for some parameters."""
     rows = [
-        dict(title="Zorn", authors=["Émile Zola"], rating=3, owned_print=True),
-        dict(title="Äpfel", authors=["Daniel Kehlmann"], is_read=True, read_on=date(2026, 1, 2)),
-        dict(title="Künstliche Straße", authors=[], is_read=True, isbn13="9783159626024"),
-        dict(title="momo", authors=["Michael Ende"], is_read=True, read_on=date(2026, 5, 1), rating=5),
-        dict(title="100% Baum", subtitle="Ein Wald", authors=["Anna Zimmer", "B Ende"]),
+        dict(title="Zorn", status="want", authors=["Émile Zola"], rating=3, owned_print=True),
+        dict(title="Äpfel", authors=["Daniel Kehlmann"], status="read", read_on=date(2026, 1, 2)),
+        dict(title="Künstliche Straße", authors=[], status="read", isbn13="9783159626024"),
+        dict(title="momo", authors=["Michael Ende"], status="read", read_on=date(2026, 5, 1), rating=5),
+        dict(title="100% Baum", status="reading", subtitle="Ein Wald", authors=["Anna Zimmer", "B Ende"]),
     ]
     start = datetime(2026, 1, 1, tzinfo=UTC)
     for number, row in enumerate(rows):
@@ -63,12 +64,13 @@ def test_search(titles, query, expected):
     ("show", "expected"),
     [
         ("read", ["momo", "Künstliche Straße", "Äpfel"]),
-        ("unread", ["100% Baum", "Zorn"]),
+        ("want", ["Zorn"]),
+        ("reading", ["100% Baum"]),
         ("ebook", ["momo"]),
         ("print", ["Zorn"]),
     ],
 )
-def test_filters(titles, show, expected):
+def test_categories(titles, show, expected):
     assert titles(show=show) == expected
 
 
@@ -88,7 +90,9 @@ def test_sorting(titles, sort, expected):
 def test_choices_are_combined_and_kept(titles, logged_in):
     assert titles(q="ende", show="read", sort="title") == ["momo"]
     page = logged_in.get("/?q=a%26b&show=read&sort=title").text
-    assert 'href="/?q=a%26b&amp;show=unread&amp;sort=title"' in page
+    assert 'href="/?q=a%26b&amp;show=read&amp;sort=author"' in page
+    # Another category starts without the search, but keeps the order.
+    assert 'href="/?show=want&amp;sort=title"' in page
     assert '<input type="hidden" name="sort" value="title">' in page
     assert "0 of 5 books" in page
     assert "Your shelf is empty" not in page
@@ -96,3 +100,31 @@ def test_choices_are_combined_and_kept(titles, logged_in):
 
 def test_unknown_choices_are_ignored(titles):
     assert len(titles(show="x", sort="y")) == 5
+
+
+def test_authors(titles, logged_in):
+    page = logged_in.get("/authors").text
+    rows = re.findall(r'<h2>(.*?) <span|class="cover-title">(.*?)</h3>', page)
+    assert [author or "- " + title for author, title in rows] == [
+        "B Ende",
+        "- 100% Baum",
+        "Michael Ende",
+        "- momo",
+        "Daniel Kehlmann",
+        "- Äpfel",
+        "Anna Zimmer",
+        "- 100% Baum",
+        "Émile Zola",
+        "- Zorn",
+        "Unknown author",
+        "- Künstliche Straße",
+    ]
+
+
+def test_same_author_in_different_spellings():
+    books = [
+        Book(title="B", authors=["amélie  nothomb"]),
+        Book(title="A", authors=["Amélie Nothomb", "Amélie Nothomb"]),
+    ]
+    [(name, found)] = by_author(books)
+    assert (name, [book.title for book in found]) == ("Amélie Nothomb", ["A", "B"])
